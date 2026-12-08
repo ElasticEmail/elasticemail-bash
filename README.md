@@ -139,7 +139,7 @@ sudo cp _ElasticEmail /usr/local/share/zsh/site-functions/
 ## Quick start
 
 > [!IMPORTANT]
-> Elastic Email only sends from verified domains. Before your first send, [verify your sending domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain) and use an address on that domain as the sender.
+> Elastic Email only sends from verified domains. Before your first send, [verify your sending domain](https://docs.elasticemail.com/docs/verify-domain) and use an address on that domain as the sender.
 
 ### Configure the client
 
@@ -182,7 +182,7 @@ cat <<'JSON' | ./ElasticEmail --host "$EE_HOST" --content-type json \
 JSON
 ```
 
-The `From` address must use a domain you've [verified in your Elastic Email account](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+The `From` address must use a domain you've [verified in your Elastic Email account](https://docs.elasticemail.com/docs/verify-domain).
 
 ### Retry a send safely (Idempotency-Key)
 
