@@ -63,7 +63,9 @@ jobs:
 
       - name: Attach the script and completions to the release
         run: |
-          bash -n ElasticEmail
+          # The script turns on extglob (shopt -s extglob) and uses +(...) patterns, which bash -n can't
+          # parse unless extglob is already on.
+          bash -O extglob -n ElasticEmail
           gh release upload "$TAG" ElasticEmail ElasticEmail.bash-completion _ElasticEmail \
             --repo "$GITHUB_REPOSITORY" --clobber
 
