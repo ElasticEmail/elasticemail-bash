@@ -10,7 +10,7 @@
 # !
 # ! Based on: https://github.com/Valodim/zsh-curl-completion/blob/master/_curl
 # !
-# ! Generator version: 7.11.0
+# ! Generator version: 7.27.0
 # !
 # !
 # ! Installation:
@@ -297,7 +297,7 @@ case $state in
   ops)
     # Operations
     _values "Operations" \
-            "campaignsAutomationByNameTriggerPost[Trigger Automation for Contact]" \
+            "accountGet[Load Account]"             "accountsGet[Load Available Accounts]"             "campaignsAutomationByNameTriggerPost[Trigger Automation for Contact]" \
             "campaignsByNameDelete[Delete Campaign]" \
             "campaignsByNameGet[Load Campaign]" \
             "campaignsByNamePausePut[Pause Campaign]" \
@@ -404,6 +404,20 @@ case $state in
     ;;
   args)
     case $line[1] in
+      accountGet)
+        local -a _op_arguments
+        _op_arguments=(
+                              )
+        _describe -t actions 'operations' _op_arguments -S '' && ret=0
+        ;;
+      accountsGet)
+        local -a _op_arguments
+        _op_arguments=(
+                    "limit=:[QUERY] Maximum number of accounts to return. Use 0 to return all accounts. Must not be negative."
+"offset=:[QUERY] Number of accounts to skip. Must not be negative."
+          )
+        _describe -t actions 'operations' _op_arguments -S '' && ret=0
+        ;;
       campaignsAutomationByNameTriggerPost)
         local -a _op_arguments
         _op_arguments=(
@@ -513,7 +527,7 @@ case $state in
         _op_arguments=(
                     "listName=:[QUERY] Name of an existing list to add these contacts to"
 "encodingName=:[QUERY] In what encoding the file is uploaded"
-"fileUrl=:[QUERY] Optional url of csv to import"
+"fileUrl=:[QUERY] Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one."
           )
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
