@@ -8,7 +8,7 @@
 # ! openapi-generator (https://openapi-generator.tech)
 # ! FROM OPENAPI SPECIFICATION IN JSON.
 # !
-# ! Generator version: 7.11.0
+# ! Generator version: 7.27.0
 # !
 # !
 # ! System wide installation:
@@ -69,6 +69,8 @@ _ElasticEmail()
     # The list of available operation in the REST service
     # It's modelled as an associative array for efficient key lookup
     declare -A operations
+    operations["accountGet"]=1
+    operations["accountsGet"]=1
     operations["campaignsAutomationByNameTriggerPost"]=1
     operations["campaignsByNameDelete"]=1
     operations["campaignsByNameGet"]=1
@@ -188,6 +190,8 @@ _ElasticEmail()
     # An associative array of operations to their parameters
     # Only include path, query and header parameters
     declare -A operation_parameters
+    operation_parameters["accountGet"]=""
+    operation_parameters["accountsGet"]="limit= offset= "
     operation_parameters["campaignsAutomationByNameTriggerPost"]="name= contactEmail= "
     operation_parameters["campaignsByNameDelete"]="name= "
     operation_parameters["campaignsByNameGet"]="name= "

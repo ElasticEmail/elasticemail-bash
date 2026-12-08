@@ -328,7 +328,7 @@ Pass the header after the operation name, e.g. `"X-ElasticEmail-ApiKey:$ELASTICE
 ## API reference
 
 <!-- BEGIN GENERATED:api-reference -->
-All URIs are relative to `https://api.elasticemail.com/v4`. The client covers **115 operations** across 16 API groups: `CampaignsApi`, `ContactsApi`, `DomainsApi`, `EmailsApi`, `EventsApi`, `FilesApi`, `InboundRouteApi`, `ListsApi`, `SecurityApi`, `SegmentsApi`, `StatisticsApi`, `SubAccountsApi`, `SuppressionsApi`, `TemplatesApi`, `VerificationsApi` and `WebhookApi`. Run `./ElasticEmail <operation> -h` for the parameters of any operation.
+All URIs are relative to `https://api.elasticemail.com/v4`. The client covers **117 operations** across 18 API groups: `AccountApi`, `AccountsApi`, `CampaignsApi`, `ContactsApi`, `DomainsApi`, `EmailsApi`, `EventsApi`, `FilesApi`, `InboundRouteApi`, `ListsApi`, `SecurityApi`, `SegmentsApi`, `StatisticsApi`, `SubAccountsApi`, `SuppressionsApi`, `TemplatesApi`, `VerificationsApi` and `WebhookApi`. Run `./ElasticEmail <operation> -h` for the parameters of any operation.
 
 <details>
 <summary><strong>Show all endpoints</strong></summary>
@@ -336,6 +336,8 @@ All URIs are relative to `https://api.elasticemail.com/v4`. The client covers **
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+*AccountApi* | [**accountGet**](docs/AccountApi.md#accountget) | **GET** /account | Load Account
+*AccountsApi* | [**accountsGet**](docs/AccountsApi.md#accountsget) | **GET** /accounts | Load Available Accounts
 *CampaignsApi* | [**campaignsAutomationByNameTriggerPost**](docs/CampaignsApi.md#campaignsautomationbynametriggerpost) | **POST** /campaigns/automation/{name}/trigger | Trigger Automation for Contact
 *CampaignsApi* | [**campaignsByNameDelete**](docs/CampaignsApi.md#campaignsbynamedelete) | **DELETE** /campaigns/{name} | Delete Campaign
 *CampaignsApi* | [**campaignsByNameGet**](docs/CampaignsApi.md#campaignsbynameget) | **GET** /campaigns/{name} | Load Campaign
@@ -459,14 +461,18 @@ Class | Method | HTTP request | Description
 
 <!-- BEGIN GENERATED:models -->
 <details>
-<summary><strong>Show all 99 models</strong></summary>
+<summary><strong>Show all 108 models</strong></summary>
 
  - [AccessLevel](docs/AccessLevel.md)
+ - [Account](docs/Account.md)
  - [AccountStatusEnum](docs/AccountStatusEnum.md)
+ - [AccountSummary](docs/AccountSummary.md)
  - [ApiKey](docs/ApiKey.md)
  - [ApiKeyPayload](docs/ApiKeyPayload.md)
+ - [BillingDetails](docs/BillingDetails.md)
  - [BodyContentType](docs/BodyContentType.md)
  - [BodyPart](docs/BodyPart.md)
+ - [BrandingDetails](docs/BrandingDetails.md)
  - [Campaign](docs/Campaign.md)
  - [CampaignOptions](docs/CampaignOptions.md)
  - [CampaignRecipient](docs/CampaignRecipient.md)
@@ -511,9 +517,11 @@ Class | Method | HTTP request | Description
  - [ExportFileFormats](docs/ExportFileFormats.md)
  - [ExportLink](docs/ExportLink.md)
  - [ExportStatus](docs/ExportStatus.md)
+ - [FeatureDetails](docs/FeatureDetails.md)
  - [FileInfo](docs/FileInfo.md)
  - [FilePayload](docs/FilePayload.md)
  - [FileUploadResult](docs/FileUploadResult.md)
+ - [IdentityDetails](docs/IdentityDetails.md)
  - [InboundPayload](docs/InboundPayload.md)
  - [InboundRoute](docs/InboundRoute.md)
  - [InboundRouteActionType](docs/InboundRouteActionType.md)
@@ -529,9 +537,11 @@ Class | Method | HTTP request | Description
  - [NewApiKey](docs/NewApiKey.md)
  - [NewSmtpCredentials](docs/NewSmtpCredentials.md)
  - [Options](docs/Options.md)
+ - [ProfileDetails](docs/ProfileDetails.md)
  - [RecipientEvent](docs/RecipientEvent.md)
  - [Segment](docs/Segment.md)
  - [SegmentPayload](docs/SegmentPayload.md)
+ - [SendingDetails](docs/SendingDetails.md)
  - [SmtpCredentials](docs/SmtpCredentials.md)
  - [SmtpCredentialsPayload](docs/SmtpCredentialsPayload.md)
  - [SortOrderItem](docs/SortOrderItem.md)
@@ -552,6 +562,7 @@ Class | Method | HTTP request | Description
  - [TrackingType](docs/TrackingType.md)
  - [TrackingValidationStatus](docs/TrackingValidationStatus.md)
  - [TransactionalRecipient](docs/TransactionalRecipient.md)
+ - [UsageDetails](docs/UsageDetails.md)
  - [Utm](docs/Utm.md)
  - [VerificationFileResult](docs/VerificationFileResult.md)
  - [VerificationFileResultDetails](docs/VerificationFileResultDetails.md)
@@ -577,8 +588,8 @@ The client follows the Elastic Email API v4. Versions and release notes are list
 <summary>Build details</summary>
 
 - API version: 4.0.0
-- SDK version: 4.4.0
-- Generator version: 7.11.0
+- SDK version: 4.5.0
+- Generator version: 7.27.0
 - Build package: `org.openapitools.codegen.languages.BashClientCodegen`
 
 </details>

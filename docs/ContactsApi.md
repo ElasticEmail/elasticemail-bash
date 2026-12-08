@@ -286,7 +286,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **listName** | **string** | Name of an existing list to add these contacts to | [optional] [default to null]
  **encodingName** | **string** | In what encoding the file is uploaded | [optional] [default to null]
- **fileUrl** | **string** | Optional url of csv to import | [optional] [default to null]
+ **fileUrl** | **string** | Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one. | [optional] [default to null]
  **file** | **binary** |  | [optional] [default to null]
 
 ### Return type
