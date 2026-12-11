@@ -87,16 +87,19 @@ json='{
 ```
 
 
-And finally, you can use the lib to make an api call. Pass an `Idempotency-Key` header with a new UUID, so the send can be retried after a timeout without delivering the email twice: a retry with the same key and the same body gets the stored response. `jq` reads the `TransactionID` from the response:
+And finally, you can use the lib to make an api call. Pass an `Idempotency-Key` header with a new UUID, so the send can be retried after a timeout without delivering the email twice: a retry with the same key and the same body gets the stored response. `jq` reads the `TransactionID` from the response. `-sS` hides cURL's progress meter but keeps its error messages, and `--fail-with-body` makes cURL exit with an error when the API answers with an HTTP error, so the script prints the API's error response and stops:
 
 ```bash
 # One new key per send; reuse it only to retry this same send with the same body.
 idempotencyKey=$(uuidgen | tr '[:upper:]' '[:lower:]')
 
-response=$(echo "$json" | ./ElasticEmail --host "$host" --content-type json "$apiMethod" - "$apiKeyHeader" "Idempotency-Key:$idempotencyKey")
+if ! response=$(echo "$json" | ./ElasticEmail -sS --fail-with-body --host "$host" --content-type json "$apiMethod" - "$apiKeyHeader" "Idempotency-Key:$idempotencyKey"); then
+    echo "Send failed: $response" >&2
+    exit 1
+fi
 
-echo "$response"
-echo "TransactionID: $(jq -r .TransactionID <<<"$response")  Idempotency-Key: $idempotencyKey"
+echo "Email sent. TransactionID: $(jq -r .TransactionID <<<"$response")"
+echo "Idempotency-Key: $idempotencyKey"
 ```
 
 ## The whole code to copy and paste:
@@ -138,10 +141,13 @@ json='{
 # One new key per send; reuse it only to retry this same send with the same body.
 idempotencyKey=$(uuidgen | tr '[:upper:]' '[:lower:]')
 
-response=$(echo "$json" | ./ElasticEmail --host "$host" --content-type json "$apiMethod" - "$apiKeyHeader" "Idempotency-Key:$idempotencyKey")
+if ! response=$(echo "$json" | ./ElasticEmail -sS --fail-with-body --host "$host" --content-type json "$apiMethod" - "$apiKeyHeader" "Idempotency-Key:$idempotencyKey"); then
+    echo "Send failed: $response" >&2
+    exit 1
+fi
 
-echo "$response"
-echo "TransactionID: $(jq -r .TransactionID <<<"$response")  Idempotency-Key: $idempotencyKey"
+echo "Email sent. TransactionID: $(jq -r .TransactionID <<<"$response")"
+echo "Idempotency-Key: $idempotencyKey"
 ```
 
 ## Run the code
