@@ -35,8 +35,11 @@ json='{
 # One new key per send; reuse it only to retry this same send with the same body.
 idempotencyKey=$(uuidgen | tr '[:upper:]' '[:lower:]')
 
-response=$(echo "$json" | ./ElasticEmail --host "$host" --content-type json "$apiMethod" - "$apiKeyHeader" "Idempotency-Key:$idempotencyKey")
+if ! response=$(echo "$json" | ./ElasticEmail -sS --fail-with-body --host "$host" --content-type json "$apiMethod" - "$apiKeyHeader" "Idempotency-Key:$idempotencyKey"); then
+    echo "Send failed: $response" >&2
+    exit 1
+fi
 
-echo "$response"
-echo "TransactionID: $(jq -r .TransactionID <<<"$response")  Idempotency-Key: $idempotencyKey"
+echo "Email sent. TransactionID: $(jq -r .TransactionID <<<"$response")"
+echo "Idempotency-Key: $idempotencyKey"
 # README:END quickstart
