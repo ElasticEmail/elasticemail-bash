@@ -4,7 +4,7 @@ This guide will walk you through steps of sending a transactional email using th
 
 *Required Access Level: SendHttp*
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/emailsTransactionalPost
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/emails/send-transactional-email
 
 ## What's a transactional email?
 When using Elastic Email you send emails to your contacts. One of options is to send transational emails. Transactional emails can be described that they are emails generated as a response to a particular actions done by the subscriber eg. account changes, purchase receipts, other confirmations.
@@ -45,7 +45,7 @@ apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
 and create header variables for api key:
 ```bash
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 ```
 
@@ -64,41 +64,41 @@ First you need to specify email details:
 
 ```bash
 json='{
-        Recipients: {
-            To: ["johnsmith@domain.com"]
+        "Recipients": {
+            "To": ["johnsmith@domain.com"]
         },
-        Content: {
-            Body: [
+        "Content": {
+            "Body": [
                 {
-                    ContentType: "HTML",
-                    Charset: "utf-8",
-                    Content: "<strong>Mail content.<strong>"
+                    "ContentType": "Html",
+                    "Charset": "utf-8",
+                    "Content": "<strong>Mail content.<strong>"
                 },
                 {
-                    ContentType: "PlainText",
-                    Charset: "utf-8",
-                    Content: "Mail content."
+                    "ContentType": "PlainText",
+                    "Charset": "utf-8",
+                    "Content": "Mail content."
                 }
             ],
-            From: "myemail@domain.com",
-            Subject: "Example transactional email"
+            "From": "myemail@domain.com",
+            "Subject": "Example transactional email"
         }
     }'
 ```
 
 
-And finally, you can use the lib to make an api call. Pass an `Idempotency-Key` header with a new UUID, so the send can be retried after a timeout without delivering the email twice: a retry with the same key and the same body gets the stored response. `jq` reads the `TransactionID` from the response. `-sS` hides cURL's progress meter but keeps its error messages, and `--fail-with-body` makes cURL exit with an error when the API answers with an HTTP error, so the script prints the API's error response and stops:
+And finally, you can use the lib to make an api call. Pass an `Idempotency-Key` header with a new UUID, so the send can be retried after a timeout without delivering the email twice: a retry with the same key and the same body gets the stored response. `jq` reads the `TransactionId` from the response's `data`. `-sS` hides cURL's progress meter but keeps its error messages, and `--fail-with-body` makes cURL exit with an error when the API answers with an HTTP error, so the script prints the HTTP status and the error `code` from the API's problem response and stops:
 
 ```bash
 # One new key per send; reuse it only to retry this same send with the same body.
 idempotencyKey=$(uuidgen | tr '[:upper:]' '[:lower:]')
 
 if ! response=$(echo "$json" | ./ElasticEmail -sS --fail-with-body --host "$host" --content-type json "$apiMethod" - "$apiKeyHeader" "Idempotency-Key:$idempotencyKey"); then
-    echo "Send failed: $response" >&2
+    echo "Send failed: $(jq -r '"\(.status) \(.code)"' <<<"$response" 2>/dev/null || echo "$response")" >&2
     exit 1
 fi
 
-echo "Email sent. TransactionID: $(jq -r .TransactionID <<<"$response")"
+echo "Email sent. TransactionID: $(jq -r .data.TransactionId <<<"$response")"
 echo "Idempotency-Key: $idempotencyKey"
 ```
 
@@ -111,30 +111,30 @@ host=https://api.elasticemail.com
 
 apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 
 apiMethod=emailsTransactionalPost
 
 json='{
-        Recipients: {
-            To: ["johnsmith@domain.com"]
+        "Recipients": {
+            "To": ["johnsmith@domain.com"]
         },
-        Content: {
-            Body: [
+        "Content": {
+            "Body": [
                 {
-                    ContentType: "HTML",
-                    Charset: "utf-8",
-                    Content: "<strong>Mail content.<strong>"
+                    "ContentType": "Html",
+                    "Charset": "utf-8",
+                    "Content": "<strong>Mail content.<strong>"
                 },
                 {
-                    ContentType: "PlainText",
-                    Charset: "utf-8",
-                    Content: "Mail content."
+                    "ContentType": "PlainText",
+                    "Charset": "utf-8",
+                    "Content": "Mail content."
                 }
             ],
-            From: "myemail@domain.com",
-            Subject: "Example transactional email"
+            "From": "myemail@domain.com",
+            "Subject": "Example transactional email"
         }
     }'
 
@@ -142,11 +142,11 @@ json='{
 idempotencyKey=$(uuidgen | tr '[:upper:]' '[:lower:]')
 
 if ! response=$(echo "$json" | ./ElasticEmail -sS --fail-with-body --host "$host" --content-type json "$apiMethod" - "$apiKeyHeader" "Idempotency-Key:$idempotencyKey"); then
-    echo "Send failed: $response" >&2
+    echo "Send failed: $(jq -r '"\(.status) \(.code)"' <<<"$response" 2>/dev/null || echo "$response")" >&2
     exit 1
 fi
 
-echo "Email sent. TransactionID: $(jq -r .TransactionID <<<"$response")"
+echo "Email sent. TransactionID: $(jq -r .data.TransactionId <<<"$response")"
 echo "Idempotency-Key: $idempotencyKey"
 ```
 

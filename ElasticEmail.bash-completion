@@ -69,25 +69,29 @@ _ElasticEmail()
     # The list of available operation in the REST service
     # It's modelled as an associative array for efficient key lookup
     declare -A operations
-    operations["accountGet"]=1
-    operations["accountsGet"]=1
-    operations["campaignsAutomationByNameTriggerPost"]=1
-    operations["campaignsByNameDelete"]=1
-    operations["campaignsByNameGet"]=1
-    operations["campaignsByNamePausePut"]=1
-    operations["campaignsByNamePut"]=1
+    operations["campaignsAutomationByAutomationnameTriggerPost"]=1
+    operations["campaignsByCampaignnameDelete"]=1
+    operations["campaignsByCampaignnameGet"]=1
+    operations["campaignsByCampaignnamePausePut"]=1
+    operations["campaignsByCampaignnamePut"]=1
     operations["campaignsGet"]=1
     operations["campaignsPost"]=1
     operations["contactsByEmailDelete"]=1
     operations["contactsByEmailGet"]=1
-    operations["contactsByEmailPut"]=1
+    operations["contactsByEmailHistoryGet"]=1
+    operations["contactsByEmailPatch"]=1
+    operations["contactsDeleteByRulePost"]=1
     operations["contactsDeletePost"]=1
+    operations["contactsExportAllPost"]=1
     operations["contactsExportByIdStatusGet"]=1
+    operations["contactsExportByRulePost"]=1
     operations["contactsExportPost"]=1
     operations["contactsGet"]=1
+    operations["contactsImportFromUrlPost"]=1
     operations["contactsImportPost"]=1
     operations["contactsPost"]=1
     operations["domainsByDomainDelete"]=1
+    operations["domainsByDomainDkimPost"]=1
     operations["domainsByDomainGet"]=1
     operations["domainsByDomainPut"]=1
     operations["domainsByDomainRestrictedGet"]=1
@@ -95,11 +99,13 @@ _ElasticEmail()
     operations["domainsByEmailDefaultPatch"]=1
     operations["domainsGet"]=1
     operations["domainsPost"]=1
-    operations["emailsByMsgidViewGet"]=1
+    operations["emailsByMessageidViewGet"]=1
     operations["emailsByTransactionidStatusGet"]=1
-    operations["emailsMergefilePost"]=1
+    operations["emailsMergeFilePost"]=1
     operations["emailsPost"]=1
     operations["emailsTransactionalPost"]=1
+    operations["emailsTransactionalWithAttachmentsPost"]=1
+    operations["emailsWithAttachmentsPost"]=1
     operations["eventsByTransactionidGet"]=1
     operations["eventsChannelsByNameExportPost"]=1
     operations["eventsChannelsByNameGet"]=1
@@ -107,38 +113,43 @@ _ElasticEmail()
     operations["eventsExportByIdStatusGet"]=1
     operations["eventsExportPost"]=1
     operations["eventsGet"]=1
+    operations["eventsMessagesByMsgidGet"]=1
     operations["filesByNameDelete"]=1
     operations["filesByNameGet"]=1
     operations["filesByNameInfoGet"]=1
     operations["filesGet"]=1
     operations["filesPost"]=1
-    operations["inboundrouteByIdDelete"]=1
-    operations["inboundrouteByIdGet"]=1
-    operations["inboundrouteByIdPut"]=1
-    operations["inboundrouteGet"]=1
-    operations["inboundrouteOrderPut"]=1
-    operations["inboundroutePost"]=1
+    operations["inboundroutesByRouteidDelete"]=1
+    operations["inboundroutesByRouteidGet"]=1
+    operations["inboundroutesByRouteidPatch"]=1
+    operations["inboundroutesGet"]=1
+    operations["inboundroutesOrderPut"]=1
+    operations["inboundroutesPost"]=1
+    operations["listsByListnameContactsAllPost"]=1
+    operations["listsByListnameContactsByRulePost"]=1
     operations["listsByListnameContactsGet"]=1
-    operations["listsByNameContactsPost"]=1
-    operations["listsByNameContactsRemovePost"]=1
-    operations["listsByNameDelete"]=1
-    operations["listsByNameGet"]=1
-    operations["listsByNamePut"]=1
+    operations["listsByListnameContactsPost"]=1
+    operations["listsByListnameContactsRemoveAllPost"]=1
+    operations["listsByListnameContactsRemoveByRulePost"]=1
+    operations["listsByListnameContactsRemovePost"]=1
+    operations["listsByListnameDelete"]=1
+    operations["listsByListnameGet"]=1
+    operations["listsByListnamePatch"]=1
     operations["listsGet"]=1
     operations["listsPost"]=1
     operations["securityApikeysByNameDelete"]=1
     operations["securityApikeysByNameGet"]=1
-    operations["securityApikeysByNamePut"]=1
+    operations["securityApikeysByNamePatch"]=1
     operations["securityApikeysGet"]=1
     operations["securityApikeysPost"]=1
     operations["securitySmtpByNameDelete"]=1
     operations["securitySmtpByNameGet"]=1
-    operations["securitySmtpByNamePut"]=1
+    operations["securitySmtpByNamePatch"]=1
     operations["securitySmtpGet"]=1
     operations["securitySmtpPost"]=1
-    operations["segmentsByNameDelete"]=1
-    operations["segmentsByNameGet"]=1
-    operations["segmentsByNamePut"]=1
+    operations["segmentsBySegmentnameDelete"]=1
+    operations["segmentsBySegmentnameGet"]=1
+    operations["segmentsBySegmentnamePatch"]=1
     operations["segmentsGet"]=1
     operations["segmentsPost"]=1
     operations["statisticsCampaignsByNameGet"]=1
@@ -146,11 +157,10 @@ _ElasticEmail()
     operations["statisticsChannelsByNameGet"]=1
     operations["statisticsChannelsGet"]=1
     operations["statisticsGet"]=1
-    operations["subaccountsByEmailApikeyGet"]=1
     operations["subaccountsByEmailCreditsPatch"]=1
     operations["subaccountsByEmailDelete"]=1
     operations["subaccountsByEmailGet"]=1
-    operations["subaccountsByEmailSettingsEmailPut"]=1
+    operations["subaccountsByEmailSettingsEmailPatch"]=1
     operations["subaccountsGet"]=1
     operations["subaccountsPost"]=1
     operations["suppressionsBouncesGet"]=1
@@ -162,264 +172,181 @@ _ElasticEmail()
     operations["suppressionsComplaintsImportPost"]=1
     operations["suppressionsComplaintsPost"]=1
     operations["suppressionsGet"]=1
+    operations["suppressionsPost"]=1
     operations["suppressionsUnsubscribesGet"]=1
     operations["suppressionsUnsubscribesImportPost"]=1
     operations["suppressionsUnsubscribesPost"]=1
-    operations["templatesByNameDelete"]=1
-    operations["templatesByNameGet"]=1
-    operations["templatesByNamePut"]=1
+    operations["templatesByTemplatenameDelete"]=1
+    operations["templatesByTemplatenameGet"]=1
+    operations["templatesByTemplatenamePut"]=1
+    operations["templatesCategoriesListGet"]=1
     operations["templatesGet"]=1
     operations["templatesPost"]=1
     operations["verificationsByEmailDelete"]=1
     operations["verificationsByEmailGet"]=1
     operations["verificationsByEmailPost"]=1
     operations["verificationsFilesByIdDelete"]=1
-    operations["verificationsFilesByIdResultDownloadGet"]=1
-    operations["verificationsFilesByIdResultGet"]=1
-    operations["verificationsFilesByIdVerificationPost"]=1
+    operations["verificationsFilesByIdDownloadGet"]=1
+    operations["verificationsFilesByIdGet"]=1
+    operations["verificationsFilesByIdResultsGet"]=1
+    operations["verificationsFilesByIdStartPost"]=1
+    operations["verificationsFilesGet"]=1
     operations["verificationsFilesPost"]=1
-    operations["verificationsFilesResultGet"]=1
     operations["verificationsGet"]=1
-    operations["webhookByPublicidDelete"]=1
-    operations["webhookByPublicidGet"]=1
-    operations["webhookByPublicidPut"]=1
-    operations["webhookByPublicidSecretRotatePost"]=1
-    operations["webhookGet"]=1
-    operations["webhookPost"]=1
+    operations["webhooksByWebhookidDelete"]=1
+    operations["webhooksByWebhookidGet"]=1
+    operations["webhooksByWebhookidPatch"]=1
+    operations["webhooksByWebhookidSecretRotatePost"]=1
+    operations["webhooksGet"]=1
+    operations["webhooksPost"]=1
 
     # An associative array of operations to their parameters
     # Only include path, query and header parameters
     declare -A operation_parameters
-    operation_parameters["accountGet"]=""
-    operation_parameters["accountsGet"]="limit= offset= "
-    operation_parameters["campaignsAutomationByNameTriggerPost"]="name= contactEmail= "
-    operation_parameters["campaignsByNameDelete"]="name= "
-    operation_parameters["campaignsByNameGet"]="name= "
-    operation_parameters["campaignsByNamePausePut"]="name= "
-    operation_parameters["campaignsByNamePut"]="name= "
-    operation_parameters["campaignsGet"]="search= offset= limit= "
-    operation_parameters["campaignsPost"]=""
-    operation_parameters["contactsByEmailDelete"]="email= "
-    operation_parameters["contactsByEmailGet"]="email= "
-    operation_parameters["contactsByEmailPut"]="email= "
-    operation_parameters["contactsDeletePost"]=""
-    operation_parameters["contactsExportByIdStatusGet"]="id= "
-    operation_parameters["contactsExportPost"]="fileFormat= rule= emails= compressionFormat= fileName= "
-    operation_parameters["contactsGet"]="limit= offset= "
-    operation_parameters["contactsImportPost"]="listName= encodingName= fileUrl= "
-    operation_parameters["contactsPost"]="listnames= "
-    operation_parameters["domainsByDomainDelete"]="domain= "
-    operation_parameters["domainsByDomainGet"]="domain= "
-    operation_parameters["domainsByDomainPut"]="domain= "
-    operation_parameters["domainsByDomainRestrictedGet"]="domain= "
-    operation_parameters["domainsByDomainVerificationPut"]="domain= "
-    operation_parameters["domainsByEmailDefaultPatch"]="email= "
-    operation_parameters["domainsGet"]=""
-    operation_parameters["domainsPost"]=""
-    operation_parameters["emailsByMsgidViewGet"]="msgid= "
-    operation_parameters["emailsByTransactionidStatusGet"]="transactionid= showFailed= showSent= showDelivered= showPending= showOpened= showClicked= showAbuse= showUnsubscribed= showErrors= showMessageIDs= "
-    operation_parameters["emailsMergefilePost"]="Idempotency-Key: "
-    operation_parameters["emailsPost"]="Idempotency-Key: "
-    operation_parameters["emailsTransactionalPost"]="Idempotency-Key: "
-    operation_parameters["eventsByTransactionidGet"]="transactionid= from= to= orderBy= limit= offset= "
-    operation_parameters["eventsChannelsByNameExportPost"]="name= eventTypes= from= to= fileFormat= compressionFormat= fileName= "
-    operation_parameters["eventsChannelsByNameGet"]="name= eventTypes= from= to= orderBy= limit= offset= "
-    operation_parameters["eventsChannelsExportByIdStatusGet"]="id= "
-    operation_parameters["eventsExportByIdStatusGet"]="id= "
-    operation_parameters["eventsExportPost"]="eventTypes= from= to= fileFormat= compressionFormat= fileName= "
-    operation_parameters["eventsGet"]="eventTypes= from= to= orderBy= limit= offset= "
-    operation_parameters["filesByNameDelete"]="name= "
-    operation_parameters["filesByNameGet"]="name= "
-    operation_parameters["filesByNameInfoGet"]="name= "
-    operation_parameters["filesGet"]="limit= offset= "
-    operation_parameters["filesPost"]="expiresAfterDays= "
-    operation_parameters["inboundrouteByIdDelete"]="id= "
-    operation_parameters["inboundrouteByIdGet"]="id= "
-    operation_parameters["inboundrouteByIdPut"]="id= "
-    operation_parameters["inboundrouteGet"]=""
-    operation_parameters["inboundrouteOrderPut"]=""
-    operation_parameters["inboundroutePost"]=""
-    operation_parameters["listsByListnameContactsGet"]="listname= limit= offset= "
-    operation_parameters["listsByNameContactsPost"]="name= "
-    operation_parameters["listsByNameContactsRemovePost"]="name= "
-    operation_parameters["listsByNameDelete"]="name= "
-    operation_parameters["listsByNameGet"]="name= "
-    operation_parameters["listsByNamePut"]="name= "
-    operation_parameters["listsGet"]="limit= offset= "
-    operation_parameters["listsPost"]=""
-    operation_parameters["securityApikeysByNameDelete"]="name= subaccount= "
-    operation_parameters["securityApikeysByNameGet"]="name= subaccount= "
-    operation_parameters["securityApikeysByNamePut"]="name= "
-    operation_parameters["securityApikeysGet"]="subaccount= "
-    operation_parameters["securityApikeysPost"]=""
-    operation_parameters["securitySmtpByNameDelete"]="name= subaccount= "
-    operation_parameters["securitySmtpByNameGet"]="name= subaccount= "
-    operation_parameters["securitySmtpByNamePut"]="name= "
-    operation_parameters["securitySmtpGet"]="subaccount= "
-    operation_parameters["securitySmtpPost"]=""
-    operation_parameters["segmentsByNameDelete"]="name= "
-    operation_parameters["segmentsByNameGet"]="name= "
-    operation_parameters["segmentsByNamePut"]="name= "
-    operation_parameters["segmentsGet"]="limit= offset= "
-    operation_parameters["segmentsPost"]=""
-    operation_parameters["statisticsCampaignsByNameGet"]="name= "
-    operation_parameters["statisticsCampaignsGet"]="limit= offset= "
-    operation_parameters["statisticsChannelsByNameGet"]="name= "
-    operation_parameters["statisticsChannelsGet"]="limit= offset= "
-    operation_parameters["statisticsGet"]="from= to= "
-    operation_parameters["subaccountsByEmailApikeyGet"]="email= "
-    operation_parameters["subaccountsByEmailCreditsPatch"]="email= "
-    operation_parameters["subaccountsByEmailDelete"]="email= "
-    operation_parameters["subaccountsByEmailGet"]="email= "
-    operation_parameters["subaccountsByEmailSettingsEmailPut"]="email= "
-    operation_parameters["subaccountsGet"]="limit= offset= "
-    operation_parameters["subaccountsPost"]=""
-    operation_parameters["suppressionsBouncesGet"]="search= limit= offset= "
-    operation_parameters["suppressionsBouncesImportPost"]=""
-    operation_parameters["suppressionsBouncesPost"]=""
-    operation_parameters["suppressionsByEmailDelete"]="email= "
-    operation_parameters["suppressionsByEmailGet"]="email= "
-    operation_parameters["suppressionsComplaintsGet"]="search= limit= offset= "
-    operation_parameters["suppressionsComplaintsImportPost"]=""
-    operation_parameters["suppressionsComplaintsPost"]=""
-    operation_parameters["suppressionsGet"]="limit= offset= "
-    operation_parameters["suppressionsUnsubscribesGet"]="search= limit= offset= "
-    operation_parameters["suppressionsUnsubscribesImportPost"]=""
-    operation_parameters["suppressionsUnsubscribesPost"]=""
-    operation_parameters["templatesByNameDelete"]="name= "
-    operation_parameters["templatesByNameGet"]="name= "
-    operation_parameters["templatesByNamePut"]="name= "
-    operation_parameters["templatesGet"]="scopeType= templateTypes= limit= offset= "
-    operation_parameters["templatesPost"]=""
-    operation_parameters["verificationsByEmailDelete"]="email= "
-    operation_parameters["verificationsByEmailGet"]="email= "
-    operation_parameters["verificationsByEmailPost"]="email= "
-    operation_parameters["verificationsFilesByIdDelete"]="id= "
-    operation_parameters["verificationsFilesByIdResultDownloadGet"]="id= "
-    operation_parameters["verificationsFilesByIdResultGet"]="id= limit= offset= "
-    operation_parameters["verificationsFilesByIdVerificationPost"]="id= "
-    operation_parameters["verificationsFilesPost"]=""
-    operation_parameters["verificationsFilesResultGet"]=""
-    operation_parameters["verificationsGet"]="limit= offset= "
-    operation_parameters["webhookByPublicidDelete"]="publicid= "
-    operation_parameters["webhookByPublicidGet"]="publicid= "
-    operation_parameters["webhookByPublicidPut"]="publicid= "
-    operation_parameters["webhookByPublicidSecretRotatePost"]="publicid= "
-    operation_parameters["webhookGet"]="limit= offset= "
-    operation_parameters["webhookPost"]=""
+    operation_parameters["campaignsAutomationByAutomationnameTriggerPost"]="automationName= contactEmail= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["campaignsByCampaignnameDelete"]="campaignName= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["campaignsByCampaignnameGet"]="campaignName= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["campaignsByCampaignnamePausePut"]="campaignName= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["campaignsByCampaignnamePut"]="campaignName= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["campaignsGet"]="search= limit= offset= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["campaignsPost"]="X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["contactsByEmailDelete"]="email= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["contactsByEmailGet"]="email= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["contactsByEmailHistoryGet"]="email= limit= offset= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["contactsByEmailPatch"]="email= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["contactsDeleteByRulePost"]="X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["contactsDeletePost"]="X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["contactsExportAllPost"]="fileFormat= compressionFormat= fileName= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["contactsExportByIdStatusGet"]="id= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["contactsExportByRulePost"]="fileFormat= compressionFormat= fileName= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["contactsExportPost"]="fileFormat= compressionFormat= fileName= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["contactsGet"]="limit= offset= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["contactsImportFromUrlPost"]="X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["contactsImportPost"]="listName= encodingName= Content-Disposition: X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["contactsPost"]="X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["domainsByDomainDelete"]="domain= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["domainsByDomainDkimPost"]="domain= selector= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["domainsByDomainGet"]="domain= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["domainsByDomainPut"]="domain= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["domainsByDomainRestrictedGet"]="domain= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["domainsByDomainVerificationPut"]="domain= trackingType= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["domainsByEmailDefaultPatch"]="email= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["domainsGet"]="limit= offset= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["domainsPost"]="X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["emailsByMessageidViewGet"]="messageId= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["emailsByTransactionidStatusGet"]="transactionId= includeRecipients= includeMessageIds= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["emailsMergeFilePost"]="Idempotency-Key: X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["emailsPost"]="Idempotency-Key: X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["emailsTransactionalPost"]="Idempotency-Key: X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["emailsTransactionalWithAttachmentsPost"]="Idempotency-Key: X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["emailsWithAttachmentsPost"]="Idempotency-Key: X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["eventsByTransactionidGet"]="transactionId= from= to= orderBy= limit= offset= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["eventsChannelsByNameExportPost"]="name= eventTypes= from= to= fileFormat= compressionFormat= fileName= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["eventsChannelsByNameGet"]="name= eventTypes= from= to= orderBy= limit= offset= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["eventsChannelsExportByIdStatusGet"]="id= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["eventsExportByIdStatusGet"]="id= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["eventsExportPost"]="eventTypes= from= to= fileFormat= compressionFormat= fileName= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["eventsGet"]="eventTypes= from= to= orderBy= limit= offset= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["eventsMessagesByMsgidGet"]="msgid= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["filesByNameDelete"]="name= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["filesByNameGet"]="name= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["filesByNameInfoGet"]="name= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["filesGet"]="limit= offset= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["filesPost"]="expiresAfterDays= Content-Disposition: X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["inboundroutesByRouteidDelete"]="routeId= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["inboundroutesByRouteidGet"]="routeId= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["inboundroutesByRouteidPatch"]="routeId= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["inboundroutesGet"]="limit= offset= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["inboundroutesOrderPut"]="X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["inboundroutesPost"]="X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["listsByListnameContactsAllPost"]="listName= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["listsByListnameContactsByRulePost"]="listName= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["listsByListnameContactsGet"]="listName= limit= offset= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["listsByListnameContactsPost"]="listName= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["listsByListnameContactsRemoveAllPost"]="listName= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["listsByListnameContactsRemoveByRulePost"]="listName= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["listsByListnameContactsRemovePost"]="listName= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["listsByListnameDelete"]="listName= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["listsByListnameGet"]="listName= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["listsByListnamePatch"]="listName= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["listsGet"]="limit= offset= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["listsPost"]="X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["securityApikeysByNameDelete"]="name= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["securityApikeysByNameGet"]="name= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["securityApikeysByNamePatch"]="name= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["securityApikeysGet"]="X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["securityApikeysPost"]="X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["securitySmtpByNameDelete"]="name= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["securitySmtpByNameGet"]="name= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["securitySmtpByNamePatch"]="name= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["securitySmtpGet"]="X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["securitySmtpPost"]="X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["segmentsBySegmentnameDelete"]="segmentName= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["segmentsBySegmentnameGet"]="segmentName= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["segmentsBySegmentnamePatch"]="segmentName= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["segmentsGet"]="limit= offset= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["segmentsPost"]="X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["statisticsCampaignsByNameGet"]="name= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["statisticsCampaignsGet"]="limit= offset= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["statisticsChannelsByNameGet"]="name= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["statisticsChannelsGet"]="limit= offset= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["statisticsGet"]="from= to= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["subaccountsByEmailCreditsPatch"]="email= Idempotency-Key: X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["subaccountsByEmailDelete"]="email= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["subaccountsByEmailGet"]="email= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["subaccountsByEmailSettingsEmailPatch"]="email= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["subaccountsGet"]="limit= offset= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["subaccountsPost"]="X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["suppressionsBouncesGet"]="search= limit= offset= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["suppressionsBouncesImportPost"]="Content-Disposition: X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["suppressionsBouncesPost"]="X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["suppressionsByEmailDelete"]="email= humanApproved= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["suppressionsByEmailGet"]="email= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["suppressionsComplaintsGet"]="search= limit= offset= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["suppressionsComplaintsImportPost"]="Content-Disposition: X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["suppressionsComplaintsPost"]="X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["suppressionsGet"]="limit= offset= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["suppressionsPost"]="X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["suppressionsUnsubscribesGet"]="search= limit= offset= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["suppressionsUnsubscribesImportPost"]="Content-Disposition: X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["suppressionsUnsubscribesPost"]="X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["templatesByTemplatenameDelete"]="templateName= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["templatesByTemplatenameGet"]="templateName= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["templatesByTemplatenamePut"]="templateName= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["templatesCategoriesListGet"]="category= templateTypes= limit= offset= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["templatesGet"]="scopeType= templateTypes= limit= offset= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["templatesPost"]="X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["verificationsByEmailDelete"]="email= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["verificationsByEmailGet"]="email= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["verificationsByEmailPost"]="email= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["verificationsFilesByIdDelete"]="id= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["verificationsFilesByIdDownloadGet"]="id= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["verificationsFilesByIdGet"]="id= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["verificationsFilesByIdResultsGet"]="id= limit= offset= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["verificationsFilesByIdStartPost"]="id= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["verificationsFilesGet"]="limit= offset= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["verificationsFilesPost"]="Content-Disposition: X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["verificationsGet"]="limit= offset= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["webhooksByWebhookidDelete"]="webhookId= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["webhooksByWebhookidGet"]="webhookId= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["webhooksByWebhookidPatch"]="webhookId= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["webhooksByWebhookidSecretRotatePost"]="webhookId= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["webhooksGet"]="limit= offset= X-ElasticEmail-ImpersonateAs: "
+    operation_parameters["webhooksPost"]="X-ElasticEmail-ImpersonateAs: "
 
     # An associative array of possible values for enum parameters
     declare -A operation_parameters_enum_values
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showFailed"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showSent"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showDelivered"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showPending"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showOpened"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showClicked"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showAbuse"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showUnsubscribed"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showErrors"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showMessageIDs"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showFailed"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showSent"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showDelivered"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showPending"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showOpened"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showClicked"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showAbuse"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showUnsubscribed"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showErrors"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showMessageIDs"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showFailed"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showSent"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showDelivered"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showPending"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showOpened"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showClicked"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showAbuse"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showUnsubscribed"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showErrors"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showMessageIDs"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showFailed"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showSent"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showDelivered"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showPending"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showOpened"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showClicked"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showAbuse"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showUnsubscribed"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showErrors"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showMessageIDs"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showFailed"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showSent"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showDelivered"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showPending"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showOpened"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showClicked"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showAbuse"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showUnsubscribed"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showErrors"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showMessageIDs"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showFailed"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showSent"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showDelivered"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showPending"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showOpened"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showClicked"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showAbuse"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showUnsubscribed"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showErrors"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showMessageIDs"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showFailed"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showSent"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showDelivered"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showPending"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showOpened"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showClicked"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showAbuse"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showUnsubscribed"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showErrors"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showMessageIDs"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showFailed"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showSent"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showDelivered"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showPending"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showOpened"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showClicked"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showAbuse"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showUnsubscribed"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showErrors"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showMessageIDs"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showFailed"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showSent"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showDelivered"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showPending"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showOpened"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showClicked"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showAbuse"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showUnsubscribed"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showErrors"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showMessageIDs"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showFailed"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showSent"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showDelivered"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showPending"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showOpened"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showClicked"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showAbuse"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showUnsubscribed"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showErrors"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showMessageIDs"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showFailed"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showSent"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showDelivered"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showPending"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showOpened"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showClicked"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showAbuse"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showUnsubscribed"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showErrors"]="true false"
-    operation_parameters_enum_values["emailsByTransactionidStatusGet::showMessageIDs"]="true false"
+    operation_parameters_enum_values["emailsByTransactionidStatusGet::includeRecipients"]="true false"
+    operation_parameters_enum_values["emailsByTransactionidStatusGet::includeMessageIds"]="true false"
+    operation_parameters_enum_values["emailsByTransactionidStatusGet::includeRecipients"]="true false"
+    operation_parameters_enum_values["emailsByTransactionidStatusGet::includeMessageIds"]="true false"
+    operation_parameters_enum_values["emailsByTransactionidStatusGet::includeRecipients"]="true false"
+    operation_parameters_enum_values["emailsByTransactionidStatusGet::includeMessageIds"]="true false"
+    operation_parameters_enum_values["emailsByTransactionidStatusGet::includeRecipients"]="true false"
+    operation_parameters_enum_values["emailsByTransactionidStatusGet::includeMessageIds"]="true false"
+    operation_parameters_enum_values["suppressionsByEmailDelete::humanApproved"]="true false"
+    operation_parameters_enum_values["suppressionsByEmailDelete::humanApproved"]="true false"
+    operation_parameters_enum_values["suppressionsByEmailDelete::humanApproved"]="true false"
 
     #
     # Check if this is OSX and use special __osx_init_completion function

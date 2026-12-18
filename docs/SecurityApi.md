@@ -1,17 +1,17 @@
 # SecurityApi
 
-All URIs are relative to */v4*
+All URIs are relative to */v5*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**securityApikeysByNameDelete**](SecurityApi.md#securityApikeysByNameDelete) | **DELETE** /security/apikeys/{name} | Delete ApiKey
-[**securityApikeysByNameGet**](SecurityApi.md#securityApikeysByNameGet) | **GET** /security/apikeys/{name} | Load ApiKey
-[**securityApikeysByNamePut**](SecurityApi.md#securityApikeysByNamePut) | **PUT** /security/apikeys/{name} | Update ApiKey
-[**securityApikeysGet**](SecurityApi.md#securityApikeysGet) | **GET** /security/apikeys | List ApiKeys
-[**securityApikeysPost**](SecurityApi.md#securityApikeysPost) | **POST** /security/apikeys | Add ApiKey
+[**securityApikeysByNameDelete**](SecurityApi.md#securityApikeysByNameDelete) | **DELETE** /security/apikeys/{name} | Delete API Key
+[**securityApikeysByNameGet**](SecurityApi.md#securityApikeysByNameGet) | **GET** /security/apikeys/{name} | Load API Key
+[**securityApikeysByNamePatch**](SecurityApi.md#securityApikeysByNamePatch) | **PATCH** /security/apikeys/{name} | Update API Key
+[**securityApikeysGet**](SecurityApi.md#securityApikeysGet) | **GET** /security/apikeys | List API Keys
+[**securityApikeysPost**](SecurityApi.md#securityApikeysPost) | **POST** /security/apikeys | Add API Key
 [**securitySmtpByNameDelete**](SecurityApi.md#securitySmtpByNameDelete) | **DELETE** /security/smtp/{name} | Delete SMTP Credential
 [**securitySmtpByNameGet**](SecurityApi.md#securitySmtpByNameGet) | **GET** /security/smtp/{name} | Load SMTP Credential
-[**securitySmtpByNamePut**](SecurityApi.md#securitySmtpByNamePut) | **PUT** /security/smtp/{name} | Update SMTP Credential
+[**securitySmtpByNamePatch**](SecurityApi.md#securitySmtpByNamePatch) | **PATCH** /security/smtp/{name} | Update SMTP Credential
 [**securitySmtpGet**](SecurityApi.md#securitySmtpGet) | **GET** /security/smtp | List SMTP Credentials
 [**securitySmtpPost**](SecurityApi.md#securitySmtpPost) | **POST** /security/smtp | Add SMTP Credential
 
@@ -19,14 +19,14 @@ Method | HTTP request | Description
 
 ## securityApikeysByNameDelete
 
-Delete ApiKey
+Delete API Key
 
-Delete your existing ApiKey. Required Access Level: ModifyAccessTokens
+Deletes an API key. Calls made with it are refused from then on, including calls already on their way. A key can only delete a key whose access levels it holds itself; it can delete itself. Required Access Level: ModifyAccessTokens
 
 ### Example
 
 ```bash
-ElasticEmail securityApikeysByNameDelete name=value  subaccount=value
+ElasticEmail securityApikeysByNameDelete name=value X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -34,12 +34,12 @@ ElasticEmail securityApikeysByNameDelete name=value  subaccount=value
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **string** | Name of the ApiKey | [default to null]
- **subaccount** | **string** | Email of the subaccount of which ApiKey should be deleted | [optional] [default to null]
+ **name** | **string** | Name of the API key. | [default to null]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-(empty response body)
+[**Api5Envelope**](Api5Envelope.md)
 
 ### Authorization
 
@@ -48,21 +48,21 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not Applicable
-- **Accept**: Not Applicable
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## securityApikeysByNameGet
 
-Load ApiKey
+Load API Key
 
-Load your existing ApiKey info. Required Access Level: ViewAccessTokens
+Returns an API key, including whether it has expired. Its token is never included. Required Access Level: ViewAccessTokens
 
 ### Example
 
 ```bash
-ElasticEmail securityApikeysByNameGet name=value  subaccount=value
+ElasticEmail securityApikeysByNameGet name=value X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -70,12 +70,12 @@ ElasticEmail securityApikeysByNameGet name=value  subaccount=value
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **string** | Name of the ApiKey | [default to null]
- **subaccount** | **string** | Email of the subaccount of which ApiKey should be loaded. The default API key created for the subaccount has a 48-hour expiration period. | [optional] [default to null]
+ **name** | **string** | Name of the API key. | [default to null]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-[**ApiKey**](ApiKey.md)
+[**ApiKeyDetailsApi5Envelope**](ApiKeyDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -84,21 +84,21 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not Applicable
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## securityApikeysByNamePut
+## securityApikeysByNamePatch
 
-Update ApiKey
+Update API Key
 
-Update your existing ApiKey. Required Access Level: ModifyAccessTokens
+Changes an API key. Only the fields in the body change: a field left out, or sent as null, keeps its current value. AccessLevels (or Preset) and AllowedIpRanges replace the current values as a whole. The token stays the same and is not returned. A key can only change a key whose access levels it holds itself, and only grant levels it holds and that are on the account's plan. Required Access Level: ModifyAccessTokens
 
 ### Example
 
 ```bash
-ElasticEmail securityApikeysByNamePut name=value
+ElasticEmail securityApikeysByNamePatch name=value X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -106,12 +106,13 @@ ElasticEmail securityApikeysByNamePut name=value
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **string** | Name of the ApiKey | [default to null]
- **apiKeyPayload** | [**ApiKeyPayload**](ApiKeyPayload.md) |  |
+ **name** | **string** | Name of the API key. | [default to null]
+ **apiKeyChanges** | [**ApiKeyChanges**](ApiKeyChanges.md) | Values to change |
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-[**ApiKey**](ApiKey.md)
+[**ApiKeyDetailsApi5Envelope**](ApiKeyDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -120,21 +121,21 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## securityApikeysGet
 
-List ApiKeys
+List API Keys
 
-List all your existing ApiKeys. Required Access Level: ViewAccessTokens
+Returns every API key of the account. Tokens are never included. Required Access Level: ViewAccessTokens
 
 ### Example
 
 ```bash
-ElasticEmail securityApikeysGet  subaccount=value
+ElasticEmail securityApikeysGet X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -142,11 +143,11 @@ ElasticEmail securityApikeysGet  subaccount=value
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **subaccount** | **string** | Email of the subaccount of which ApiKeys should be loaded. The default API key created for the subaccount has a 48-hour expiration period. | [optional] [default to null]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-[**array[ApiKey]**](ApiKey.md)
+[**ApiKeyDetailsListApi5Envelope**](ApiKeyDetailsListApi5Envelope.md)
 
 ### Authorization
 
@@ -155,21 +156,21 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not Applicable
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## securityApikeysPost
 
-Add ApiKey
+Add API Key
 
-Add a new ApiKey. Required Access Level: ModifyAccessTokens
+Creates an API key and returns its token. The token is returned in this response only and can never be read again, by any operation: store it before doing anything else. If it is lost, delete the key and create a new one. Grant either a list of AccessLevels or a Preset. A key can only grant access levels it holds itself, and only those on the account's plan. To create a key for a sub-account, send the sub-account's email in the X-ElasticEmail-ImpersonateAs header. Required Access Level: ModifyAccessTokens
 
 ### Example
 
 ```bash
-ElasticEmail securityApikeysPost
+ElasticEmail securityApikeysPost X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -177,11 +178,12 @@ ElasticEmail securityApikeysPost
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **apiKeyPayload** | [**ApiKeyPayload**](ApiKeyPayload.md) |  |
+ **apiKeyToAdd** | [**ApiKeyToAdd**](ApiKeyToAdd.md) | API key to create |
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-[**NewApiKey**](NewApiKey.md)
+[**NewApiKeyApi5Envelope**](NewApiKeyApi5Envelope.md)
 
 ### Authorization
 
@@ -190,7 +192,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -199,12 +201,12 @@ Name | Type | Description  | Notes
 
 Delete SMTP Credential
 
-Delete your existing SMTP Credentials. Required Access Level: ModifyAccessTokens
+Deletes an SMTP credential. SMTP logins with it are refused from then on. The key making this call must itself be able to send (SendHttp). Required Access Level: ModifyAccessTokens
 
 ### Example
 
 ```bash
-ElasticEmail securitySmtpByNameDelete name=value  subaccount=value
+ElasticEmail securitySmtpByNameDelete name=value X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -212,12 +214,12 @@ ElasticEmail securitySmtpByNameDelete name=value  subaccount=value
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **string** | Name of the SMTP Credential | [default to null]
- **subaccount** | **string** | Email of the subaccount of which credential should be deleted | [optional] [default to null]
+ **name** | **string** | The SMTP username of the credential. | [default to null]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-(empty response body)
+[**Api5Envelope**](Api5Envelope.md)
 
 ### Authorization
 
@@ -226,7 +228,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not Applicable
-- **Accept**: Not Applicable
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -235,12 +237,12 @@ Name | Type | Description  | Notes
 
 Load SMTP Credential
 
-Load your existing SMTP Credential info. Required Access Level: ViewAccessTokens
+Returns an SMTP credential, including whether it has expired. Its password is never included. Required Access Level: ViewAccessTokens
 
 ### Example
 
 ```bash
-ElasticEmail securitySmtpByNameGet name=value  subaccount=value
+ElasticEmail securitySmtpByNameGet name=value X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -248,12 +250,12 @@ ElasticEmail securitySmtpByNameGet name=value  subaccount=value
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **string** | Name of the SMTP Credential | [default to null]
- **subaccount** | **string** | Email of the subaccount of which credential should be loaded | [optional] [default to null]
+ **name** | **string** | The SMTP username of the credential. | [default to null]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-[**SmtpCredentials**](SmtpCredentials.md)
+[**SmtpCredentialDetailsApi5Envelope**](SmtpCredentialDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -262,21 +264,21 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not Applicable
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## securitySmtpByNamePut
+## securitySmtpByNamePatch
 
 Update SMTP Credential
 
-Update your existing SMTP Credentials. Required Access Level: ModifyAccessTokens
+Changes an SMTP credential. Only the fields in the body change: a field left out, or sent as null, keeps its current value. AllowedIpRanges replaces the current ranges as a whole. The password stays the same and is not returned. The key making this call must itself be able to send (SendHttp). Required Access Level: ModifyAccessTokens
 
 ### Example
 
 ```bash
-ElasticEmail securitySmtpByNamePut name=value
+ElasticEmail securitySmtpByNamePatch name=value X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -284,12 +286,13 @@ ElasticEmail securitySmtpByNamePut name=value
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **string** | Name of the SMTP Credential | [default to null]
- **smtpCredentialsPayload** | [**SmtpCredentialsPayload**](SmtpCredentialsPayload.md) |  |
+ **name** | **string** | The SMTP username of the credential. | [default to null]
+ **smtpCredentialChanges** | [**SmtpCredentialChanges**](SmtpCredentialChanges.md) | Values to change |
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-[**SmtpCredentials**](SmtpCredentials.md)
+[**SmtpCredentialDetailsApi5Envelope**](SmtpCredentialDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -298,7 +301,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -307,12 +310,12 @@ Name | Type | Description  | Notes
 
 List SMTP Credentials
 
-List all your existing SMTP Credentials. Required Access Level: ViewAccessTokens
+Returns every SMTP credential of the account. Passwords are never included. Required Access Level: ViewAccessTokens
 
 ### Example
 
 ```bash
-ElasticEmail securitySmtpGet  subaccount=value
+ElasticEmail securitySmtpGet X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -320,11 +323,11 @@ ElasticEmail securitySmtpGet  subaccount=value
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **subaccount** | **string** | Email of the subaccount of which credentials should be listed | [optional] [default to null]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-[**array[SmtpCredentials]**](SmtpCredentials.md)
+[**SmtpCredentialDetailsListApi5Envelope**](SmtpCredentialDetailsListApi5Envelope.md)
 
 ### Authorization
 
@@ -333,7 +336,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not Applicable
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -342,12 +345,12 @@ Name | Type | Description  | Notes
 
 Add SMTP Credential
 
-Add new SMTP Credential. Required Access Level: ModifyAccessTokens
+Creates an SMTP credential and returns its password. The password is returned in this response only and can never be read again, by any operation: store it before doing anything else. If it is lost, delete the credential and create a new one. The credential can only send email over SMTP, using Name as the username; the key making this call must itself be able to send (SendHttp). To create a credential for a sub-account, send the sub-account's email in the X-ElasticEmail-ImpersonateAs header. Required Access Level: ModifyAccessTokens
 
 ### Example
 
 ```bash
-ElasticEmail securitySmtpPost
+ElasticEmail securitySmtpPost X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -355,11 +358,12 @@ ElasticEmail securitySmtpPost
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **smtpCredentialsPayload** | [**SmtpCredentialsPayload**](SmtpCredentialsPayload.md) |  |
+ **smtpCredentialToAdd** | [**SmtpCredentialToAdd**](SmtpCredentialToAdd.md) | SMTP credential to create |
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-[**NewSmtpCredentials**](NewSmtpCredentials.md)
+[**NewSmtpCredentialApi5Envelope**](NewSmtpCredentialApi5Envelope.md)
 
 ### Authorization
 
@@ -368,7 +372,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

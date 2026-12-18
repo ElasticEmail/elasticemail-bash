@@ -4,7 +4,7 @@ This guide will walk you through steps of loading existing template details usin
 
 *Required Access Level: ViewTemplates*
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/templatesByNameGet
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/templates/get-template
 
 ## What's a template?
 When using Elastic Email you send emails to your contacts. A single template is a body of  email prepared and saved under given name. Till it's deleted it can be reused to send any number of emails.
@@ -43,13 +43,13 @@ apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
 and create header variables for api key:
 ```bash
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 ```
 
 Define a method that will be used:
 ```
-apiMethod=templatesByNameGet
+apiMethod=templatesByTemplatenameGet
 ```
 
 The only thing you need to specify is a template name
@@ -67,7 +67,7 @@ templateNameEncoded=$(jq -rn --arg v "$templateName" '$v|@uri')
 And finally, you can use the lib to make an api call:
 
 ```bash
-./ElasticEmail --host "$host" "$apiMethod" name="$templateNameEncoded" "$apiKeyHeader"
+./ElasticEmail --host "$host" "$apiMethod" templateName="$templateNameEncoded" "$apiKeyHeader"
 ```
 
 ## The whole code to copy and paste:
@@ -79,16 +79,16 @@ host=https://api.elasticemail.com
 
 apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 
-apiMethod=templatesByNameGet
+apiMethod=templatesByTemplatenameGet
 
 templateName="test name 3[]??[]Special_characters!@#$%^&*()222"
 
 templateNameEncoded=$(jq -rn --arg v "$templateName" '$v|@uri')
 
-./ElasticEmail --host "$host" "$apiMethod" name="$templateNameEncoded" "$apiKeyHeader"
+./ElasticEmail --host "$host" "$apiMethod" templateName="$templateNameEncoded" "$apiKeyHeader"
 ```
 
 ## Run the code

@@ -1,27 +1,28 @@
 # TemplatesApi
 
-All URIs are relative to */v4*
+All URIs are relative to */v5*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**templatesByNameDelete**](TemplatesApi.md#templatesByNameDelete) | **DELETE** /templates/{name} | Delete Template
-[**templatesByNameGet**](TemplatesApi.md#templatesByNameGet) | **GET** /templates/{name} | Load Template
-[**templatesByNamePut**](TemplatesApi.md#templatesByNamePut) | **PUT** /templates/{name} | Update Template
-[**templatesGet**](TemplatesApi.md#templatesGet) | **GET** /templates | Load Templates
+[**templatesByTemplatenameDelete**](TemplatesApi.md#templatesByTemplatenameDelete) | **DELETE** /templates/{templateName} | Delete Template
+[**templatesByTemplatenameGet**](TemplatesApi.md#templatesByTemplatenameGet) | **GET** /templates/{templateName} | Get Template
+[**templatesByTemplatenamePut**](TemplatesApi.md#templatesByTemplatenamePut) | **PUT** /templates/{templateName} | Update Template
+[**templatesCategoriesListGet**](TemplatesApi.md#templatesCategoriesListGet) | **GET** /templates/categories/list | List Templates by Category
+[**templatesGet**](TemplatesApi.md#templatesGet) | **GET** /templates | List Templates
 [**templatesPost**](TemplatesApi.md#templatesPost) | **POST** /templates | Add Template
 
 
 
-## templatesByNameDelete
+## templatesByTemplatenameDelete
 
 Delete Template
 
-Delete template with the specified name. Required Access Level: ModifyTemplates
+Permanently deletes one template that is not used by a campaign that is sending or scheduled, or by an automation that has not been deleted. Required Access Level: ModifyTemplates
 
 ### Example
 
 ```bash
-ElasticEmail templatesByNameDelete name=value
+ElasticEmail templatesByTemplatenameDelete templateName=value X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -29,11 +30,12 @@ ElasticEmail templatesByNameDelete name=value
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **string** | Name of template. | [default to null]
+ **templateName** | **string** | Exact template name. | [default to null]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-(empty response body)
+[**Api5Envelope**](Api5Envelope.md)
 
 ### Authorization
 
@@ -42,21 +44,21 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not Applicable
-- **Accept**: Not Applicable
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## templatesByNameGet
+## templatesByTemplatenameGet
 
-Load Template
+Get Template
 
-Load detailed information of the specified template. Required Access Level: ViewTemplates
+Returns the complete definition of one template on this account. Required Access Level: ViewTemplates
 
 ### Example
 
 ```bash
-ElasticEmail templatesByNameGet name=value
+ElasticEmail templatesByTemplatenameGet templateName=value X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -64,11 +66,12 @@ ElasticEmail templatesByNameGet name=value
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **string** | Name of template. | [default to null]
+ **templateName** | **string** | Exact template name. | [default to null]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-[**Template**](Template.md)
+[**TemplateDetailsApi5Envelope**](TemplateDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -77,21 +80,21 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not Applicable
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## templatesByNamePut
+## templatesByTemplatenamePut
 
 Update Template
 
-Update existing template, overwriting existing data. Required Access Level: ModifyTemplates
+Replaces an existing template. This is a full, destructive replacement: fields left out of the request are cleared. The body Name may change the template name. Required Access Level: ModifyTemplates
 
 ### Example
 
 ```bash
-ElasticEmail templatesByNamePut name=value
+ElasticEmail templatesByTemplatenamePut templateName=value X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -99,12 +102,13 @@ ElasticEmail templatesByNamePut name=value
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **string** | Name of template. | [default to null]
- **templatePayload** | [**TemplatePayload**](TemplatePayload.md) |  |
+ **templateName** | **string** | Exact current template name. | [default to null]
+ **templateToSave** | [**TemplateToSave**](TemplateToSave.md) | Complete replacement definition. |
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-[**Template**](Template.md)
+[**TemplateDetailsApi5Envelope**](TemplateDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -113,21 +117,21 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## templatesGet
+## templatesCategoriesListGet
 
-Load Templates
+List Templates by Category
 
-Returns a list of templates for the specified type. Required Access Level: ViewTemplates
+Lists account templates, gallery templates and campaign drafts by category. Results are ordered by creation date descending, then account and template identifiers for ties. The combined offset and limit must not exceed 100,000. Gallery and campaign draft entries are summaries and may not be readable through the account template operation. Required Access Level: ViewTemplates
 
 ### Example
 
 ```bash
-ElasticEmail templatesGet  Specify as:  scopeType=value1 scopeType=value2 scopeType=...  Specify as:  templateTypes=value1 templateTypes=value2 templateTypes=...  limit=value  offset=value
+ElasticEmail templatesCategoriesListGet  Specify as:  category=value1 category=value2 category=...  Specify as:  templateTypes=value1 templateTypes=value2 templateTypes=...  limit=value  offset=value X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -135,14 +139,15 @@ ElasticEmail templatesGet  Specify as:  scopeType=value1 scopeType=value2 scopeT
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **scopeType** | [**array[TemplateScope]**](TemplateScope.md) | Return templates with specified scope only | [default to null]
- **templateTypes** | [**array[TemplateType]**](TemplateType.md) | Return templates with specified type only | [optional] [default to null]
- **limit** | **integer** | Maximum number of returned items. | [optional] [default to null]
- **offset** | **integer** | How many items should be returned ahead. | [optional] [default to null]
+ **category** | [**array[TemplateListCategory]**](TemplateListCategory.md) | One or more categories to include. | [default to null]
+ **templateTypes** | [**array[TemplateType]**](TemplateType.md) | Editor types to include. Omit for all supported email template types. | [optional] [default to null]
+ **limit** | **integer** | How many templates to return. | [optional] [default to 50]
+ **offset** | **integer** | How many templates to skip. | [optional] [default to 0]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-[**array[Template]**](Template.md)
+[**TemplateCategoryItemListApi5Envelope**](TemplateCategoryItemListApi5Envelope.md)
 
 ### Authorization
 
@@ -151,7 +156,46 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not Applicable
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## templatesGet
+
+List Templates
+
+Returns templates in the requested scopes and optional editor types. Without scopes, returns both Personal and Global templates. The response contains summary data; read one template to receive its body. Required Access Level: ViewTemplates
+
+### Example
+
+```bash
+ElasticEmail templatesGet  Specify as:  scopeType=value1 scopeType=value2 scopeType=...  Specify as:  templateTypes=value1 templateTypes=value2 templateTypes=...  limit=value  offset=value X-ElasticEmail-ImpersonateAs:value
+```
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scopeType** | [**array[TemplateScope]**](TemplateScope.md) | Scopes to include. Omit to include both Personal and Global. | [optional] [default to null]
+ **templateTypes** | [**array[TemplateType]**](TemplateType.md) | Editor types to include. Omit to include RawHTML, DragDropEditor and TemplateEditor. | [optional] [default to null]
+ **limit** | **integer** | How many templates to return. | [optional] [default to 50]
+ **offset** | **integer** | How many templates to skip. | [optional] [default to 0]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
+
+### Return type
+
+[**TemplateDetailsListApi5Envelope**](TemplateDetailsListApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+- **Content-Type**: Not Applicable
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -160,12 +204,12 @@ Name | Type | Description  | Notes
 
 Add Template
 
-Add a new Template. Required Access Level: ModifyTemplates
+Creates a new email template and returns its complete definition. Required Access Level: ModifyTemplates
 
 ### Example
 
 ```bash
-ElasticEmail templatesPost
+ElasticEmail templatesPost X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -173,11 +217,12 @@ ElasticEmail templatesPost
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **templatePayload** | [**TemplatePayload**](TemplatePayload.md) |  |
+ **templateToSave** | [**TemplateToSave**](TemplateToSave.md) | Template definition to create. |
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-[**Template**](Template.md)
+[**TemplateDetailsApi5Envelope**](TemplateDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -186,7 +231,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

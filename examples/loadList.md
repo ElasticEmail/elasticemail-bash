@@ -4,7 +4,7 @@ This guide will walk you through the process of loading details about contacts l
 
 *Required Access Level: ViewContacts*
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/listsByNameGet
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/lists/get-list
 
 ## What's a list?
 When using Elastic Email, you send emails to contacts – recipients who receive your emails. Contacts can be grouped by created segments or lists. Segments add contacts automatically when specfied conditions are met, and contacts on lists are managed manually.
@@ -43,13 +43,13 @@ apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
 and create header variables for api key:
 ```bash
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 ```
 
 Define a method that will be used:
 ```
-apiMethod=listsByNameGet
+apiMethod=listsByListnameGet
 ```
 
 The only thing you need to specify is a list name
@@ -67,7 +67,7 @@ listNameEncoded=$(jq -rn --arg v "$listName" '$v|@uri')
 And finally, you can use the lib to make an api call:
 
 ```bash
-./ElasticEmail --host "$host" "$apiMethod" name="$listNameEncoded" "$apiKeyHeader"
+./ElasticEmail --host "$host" "$apiMethod" listName="$listNameEncoded" "$apiKeyHeader"
 ```
 
 ## The whole code to copy and paste:
@@ -79,16 +79,16 @@ host=https://api.elasticemail.com
 
 apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 
-apiMethod=listsByNameGet
+apiMethod=listsByListnameGet
 
 listName="test name 3[]??[]Special_characters!@#$%^&*()222"
 
 listNameEncoded=$(jq -rn --arg v "$listName" '$v|@uri')
 
-./ElasticEmail --host "$host" "$apiMethod" name="$listNameEncoded" "$apiKeyHeader"
+./ElasticEmail --host "$host" "$apiMethod" listName="$listNameEncoded" "$apiKeyHeader"
 ```
 
 ## Run the code

@@ -4,13 +4,13 @@ This guide will walk you through the process of exporting selected contacts to d
 
 *Required Access Level: Export*
 
-Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/contactsExportPost
+Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/contacts/export-contacts
 
 ## What's a contact?
 When using Elastic Email, you send emails to contacts – recipients who receive your emails. Contacts can be grouped by created segments or lists.
 
 ## Preparation
-It's a Bash script so it's a program to be run by Unix shell. On linux (eg. Ubuntu) there's no need to install anything additional. 
+It's a Bash script so it's a program to be run by Unix shell. On linux (eg. Ubuntu) there's no need to install anything additional except `jq`, which this example uses to build the JSON body. 
 
 Create a new file eg. `script.sh`
 
@@ -43,23 +43,24 @@ apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
 and create header variables for api key:
 ```bash
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 ```
 
 Define a method that will be used:
 ```
-apiMethod=campaignsPost
+apiMethod=contactsExportPost
 ```
 
 Specify options:
 - fileFormat - specify format in which file should be created, options are: "Csv" "Xml" "Json".
-- emails - select contacts to export by providing array of emails
+- emails - select contacts to export by providing array of emails (up to 1000), sent in the request body
 - fileName - you can specify file name of your choice
 
 Other options:
-- rule - eg. `rule=Status%20=%20Engaged` – Query used for filtering
 - compressionFormat - "None" "Zip"
+
+To export contacts by a rule (eg. `Status = Engaged`) instead, use `contactsExportByRulePost`.
 
 
 ```bash
@@ -74,21 +75,16 @@ Define emails to be exported:
 emails=("johnsmith@domain.com" "johndoe@domain.com")
 ```
 
-Let's transform it to format required by the lib `emails=value1 emails=value2 emails=...`:
+Let's put them in the JSON body the API expects, `{"Emails": [...]}`. `jq` builds it:
 
 ```bash
-emailsParams=()
-
-for email in "${emails[@]}"
-do
-    emailsParams+=("emails=$email")
-done
+json=$(jq -n '{Emails: $ARGS.positional}' --args "${emails[@]}")
 ```
 
 And finally, you can use the lib to make an api call:
 
 ```bash
-./ElasticEmail --host "$host" "$apiMethod" "$apiKeyHeader" fileFormat="$fileFormat" fileName="$fileName" compressionFormat="$compressionFormat" "${emailsParams[@]}"
+echo "$json" | ./ElasticEmail --host "$host" --content-type json "$apiMethod" - "$apiKeyHeader" fileFormat="$fileFormat" fileName="$fileName" compressionFormat="$compressionFormat"
 ```
 
 ## The whole code to copy and paste:
@@ -100,7 +96,7 @@ host=https://api.elasticemail.com
 
 apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 
 apiMethod=contactsExportPost
@@ -111,14 +107,9 @@ compressionFormat="Zip"
 
 emails=("johnsmith@domain.com" "johndoe@domain.com")
 
-emailsParams=()
+json=$(jq -n '{Emails: $ARGS.positional}' --args "${emails[@]}")
 
-for email in "${emails[@]}"
-do
-    emailsParams+=("emails=$email")
-done
-
-./ElasticEmail --host "$host" "$apiMethod" "$apiKeyHeader" fileFormat="$fileFormat" fileName="$fileName" compressionFormat="$compressionFormat" "${emailsParams[@]}"
+echo "$json" | ./ElasticEmail --host "$host" --content-type json "$apiMethod" - "$apiKeyHeader" fileFormat="$fileFormat" fileName="$fileName" compressionFormat="$compressionFormat"
 ```
 
 ## Run the code

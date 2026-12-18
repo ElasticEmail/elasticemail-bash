@@ -4,7 +4,7 @@ This guide will walk you through the process of adding new contacts to your acco
 
 *Required Access Level: ModifyContacts*
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/contactsImportPost
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/contacts/import-contacts
 
 
 ## What's a contact?
@@ -47,7 +47,7 @@ apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
 and create header variables for api key:
 ```bash
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 ```
 
@@ -72,10 +72,10 @@ listName="a2"
 listNameEncoded=$(jq -rn --arg v "$listName" '$v|@uri')
 ```
 
-And finally, you can use the lib to make an api call. The API expects the CSV as a multipart form field called `file`. Named parameters such as `listName=...` become query parameters, but every argument placed before the method name is handed to curl as is, so `-F "file=@$file"` there sends the file as multipart form data. The lib doesn't quote these curl arguments, so use a file path without spaces.
+And finally, you can use the lib to make an api call. The API expects the CSV's raw bytes as the whole request body (`application/octet-stream`, which the lib sets for this method) and the file's name in a `Content-Disposition` header. Named parameters such as `listName=...` become query parameters, but every argument placed before the method name is handed to curl as is, so `--data-binary "@$file"` there sends the file unchanged. The lib doesn't quote these curl arguments, so use a file path without spaces.
 
 ```bash
-./ElasticEmail --host "$host" -F "file=@$file" "$apiMethod" listName="$listNameEncoded" encodingName="$encodingName" "$apiKeyHeader"
+./ElasticEmail --host "$host" --data-binary "@$file" "$apiMethod" listName="$listNameEncoded" encodingName="$encodingName" "Content-Disposition:attachment; filename=$file" "$apiKeyHeader"
 ```
 
 ## The whole code to copy and paste:
@@ -87,13 +87,13 @@ host=https://api.elasticemail.com
 
 apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 
 apiMethod=contactsImportPost
 
-# The CSV is sent as a multipart "file" field. The lib passes every argument
-# placed before the method name straight to curl, so -F does the upload.
+# The CSV is sent as the raw request body. The lib passes every argument
+# placed before the method name straight to curl, so --data-binary does the upload.
 file="contacts.csv"
 
 encodingName="utf-8"
@@ -102,7 +102,7 @@ listName="a2"
 
 listNameEncoded=$(jq -rn --arg v "$listName" '$v|@uri')
 
-./ElasticEmail --host "$host" -F "file=@$file" "$apiMethod" listName="$listNameEncoded" encodingName="$encodingName" "$apiKeyHeader"
+./ElasticEmail --host "$host" --data-binary "@$file" "$apiMethod" listName="$listNameEncoded" encodingName="$encodingName" "Content-Disposition:attachment; filename=$file" "$apiKeyHeader"
 ```
 
 ## Run the code

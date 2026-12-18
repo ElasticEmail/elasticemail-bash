@@ -4,7 +4,7 @@ host=https://api.elasticemail.com
 
 apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 
 apiMethod=contactsExportPost
@@ -15,11 +15,6 @@ compressionFormat="Zip"
 
 emails=("johnsmith@domain.com" "johndoe@domain.com")
 
-emailsParams=()
+json=$(jq -n '{Emails: $ARGS.positional}' --args "${emails[@]}")
 
-for email in "${emails[@]}"
-do
-    emailsParams+=("emails=$email")
-done
-
-./ElasticEmail --host "$host" "$apiMethod" "$apiKeyHeader" fileFormat="$fileFormat" fileName="$fileName" compressionFormat="$compressionFormat" "${emailsParams[@]}"
+echo "$json" | ./ElasticEmail --host "$host" --content-type json "$apiMethod" - "$apiKeyHeader" fileFormat="$fileFormat" fileName="$fileName" compressionFormat="$compressionFormat"

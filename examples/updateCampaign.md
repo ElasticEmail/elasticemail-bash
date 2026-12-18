@@ -7,7 +7,7 @@ This guide will walk you through steps to update an existing campaign on your ac
 ## What's a campaign?
 When using Elastic Email, when you send an email to any group of contacts we call that a "campaign".
 
-https://elasticemail.com/developers/api-documentation/rest-api#operation/campaignsByNamePut
+https://docs.elasticemail.com/docs/api-reference/v5/campaigns/update-campaign
 
 ## Preparation
 It's a Bash script so it's a program to be run by Unix shell. On linux (eg. Ubuntu) there's no need to install anything additional except `jq`, which this example uses to URL-encode the name.
@@ -43,13 +43,13 @@ apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
 and create header variables for api key:
 ```bash
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 ```
 
 Define a method that will be used:
 ```
-apiMethod=campaignsByNamePut
+apiMethod=campaignsByCampaignnamePut
 ```
 
 Define what campaign to update:
@@ -58,8 +58,7 @@ Define what campaign to update:
 campaignName="my new campaign"
 ```
 
-Create an example campaign object:
-- Name: defines campaign name by which you can identify it later
+Create an example campaign object. It replaces the whole campaign definition. A campaign can't be renamed, so leave `Name` out (or give the same name as in the path):
 - Recipients: define your audience
 - Conent: define your message details
 - Status: define status in which campaign should be created
@@ -69,17 +68,16 @@ Because we define `Status` as `Draft`, so in this case it will be postponed and 
 
 
 ```bash
-json='{ 
-    Name: "my campaign", 
-    Status: "Draft", 
-    Recipients: { 
-        ListNames: ["my list name"]
+json='{
+    "Status": "Draft",
+    "Recipients": {
+        "ListNames": ["my list name"]
     },
-    Content: [{
-            From: "myemail@domain.com",
-            ReplyTo: "myemail@domain.com",
-            TemplateName: "hello_template",
-            Subject: "Hello"
+    "Content": [{
+            "From": "myemail@domain.com",
+            "ReplyTo": "myemail@domain.com",
+            "TemplateName": "hello_template",
+            "Subject": "Hello"
         }]
     }'
 ```
@@ -88,7 +86,7 @@ json='{
 And finally, you can use the lib to make an api call:
 
 ```bash
-echo "$json" | ./ElasticEmail --host "$host" --content-type json "$apiMethod" name="$campaignNameEncoded" - "$apiKeyHeader"
+echo "$json" | ./ElasticEmail --host "$host" --content-type json "$apiMethod" campaignName="$campaignNameEncoded" - "$apiKeyHeader"
 ```
 
 ## The whole code to copy and paste:
@@ -100,30 +98,29 @@ host=https://api.elasticemail.com
 
 apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 
-apiMethod=campaignsByNamePut
+apiMethod=campaignsByCampaignnamePut
 
 campaignName="my new campaign"
 
 campaignNameEncoded=$(jq -rn --arg v "$campaignName" '$v|@uri')
 
-json='{ 
-    Name: "my campaign", 
-    Status: "Draft", 
-    Recipients: { 
-        ListNames: ["my list name"]
+json='{
+    "Status": "Draft",
+    "Recipients": {
+        "ListNames": ["my list name"]
     },
-    Content: [{
-            From: "myemail@domain.com",
-            ReplyTo: "myemail@domain.com",
-            TemplateName: "hello_template",
-            Subject: "Hello"
+    "Content": [{
+            "From": "myemail@domain.com",
+            "ReplyTo": "myemail@domain.com",
+            "TemplateName": "hello_template",
+            "Subject": "Hello"
         }]
     }'
 
-echo "$json" | ./ElasticEmail --host "$host" --content-type json "$apiMethod" name="$campaignNameEncoded" - "$apiKeyHeader"
+echo "$json" | ./ElasticEmail --host "$host" --content-type json "$apiMethod" campaignName="$campaignNameEncoded" - "$apiKeyHeader"
 ```
 
 ## Run the code

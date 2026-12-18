@@ -4,7 +4,7 @@ This guide will walk you through steps to delete an existing campaign from your 
 
 *Required Access Level: ModifyCampaigns*
 
-Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/campaignsByNameDelete
+Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/campaigns/delete-campaign
 
 ## What's a campaign?
 When using Elastic Email, when you send an email to any group of contacts we call that a "campaign".
@@ -43,13 +43,13 @@ apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
 and create header variables for api key:
 ```bash
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 ```
 
 Define a method that will be used:
 ```
-apiMethod=campaignsByNameDelete
+apiMethod=campaignsByCampaignnameDelete
 ```
 
 The only thing you need to specify is a campaign name
@@ -68,7 +68,7 @@ campaignNameEncoded=$(jq -rn --arg v "$campaignName" '$v|@uri')
 And finally, you can use the lib to make an api call:
 
 ```bash
-./ElasticEmail --host "$host" "$apiMethod" name="$campaignNameEncoded" "$apiKeyHeader"
+./ElasticEmail --host "$host" "$apiMethod" campaignName="$campaignNameEncoded" "$apiKeyHeader"
 ```
 
 ## The whole code to copy and paste:
@@ -80,16 +80,16 @@ host=https://api.elasticemail.com
 
 apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 
-apiMethod=campaignsByNameDelete
+apiMethod=campaignsByCampaignnameDelete
 
-campaignName="[]??[]Special_characters!@#$%^&*()222"
+campaignName="test name 3[]??[]Special_characters!@#$%^&*()222"
 
 campaignNameEncoded=$(jq -rn --arg v "$campaignName" '$v|@uri')
 
-./ElasticEmail --host "$host" "$apiMethod" name="$campaignNameEncoded" "$apiKeyHeader"
+./ElasticEmail --host "$host" "$apiMethod" campaignName="$campaignNameEncoded" "$apiKeyHeader"
 ```
 
 ## Run the code

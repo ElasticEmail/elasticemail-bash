@@ -7,7 +7,7 @@ This guide will walk you through steps of deleting existing template from your a
 ## What's a template?
 When using Elastic Email you send emails to your contacts. A single template is a body of  email prepared and saved under given name. Till it's deleted it can be reused to send any number of emails.
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/templatesByNameDelete
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/templates/delete-template
 
 ## Preparation
 It's a Bash script so it's a program to be run by Unix shell. On linux (eg. Ubuntu) there's no need to install anything additional except `jq`, which this example uses to URL-encode the name.
@@ -43,13 +43,13 @@ apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
 and create header variables for api key:
 ```bash
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 ```
 
 Define a method that will be used:
 ```
-apiMethod=templatesByNameDelete
+apiMethod=templatesByTemplatenameDelete
 ```
 
 The only thing you need to specify is a template name
@@ -67,7 +67,7 @@ templateNameEncoded=$(jq -rn --arg v "$templateName" '$v|@uri')
 And finally, you can use the lib to make an api call:
 
 ```bash
-./ElasticEmail --host "$host" "$apiMethod" name="$templateNameEncoded" "$apiKeyHeader"
+./ElasticEmail --host "$host" "$apiMethod" templateName="$templateNameEncoded" "$apiKeyHeader"
 ```
 
 ## The whole code to copy and paste:
@@ -79,16 +79,16 @@ host=https://api.elasticemail.com
 
 apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 
-apiMethod=templatesByNameDelete
+apiMethod=templatesByTemplatenameDelete
 
 templateName="test name 3[]??[]Special_characters!@#$%^&*()222"
 
 templateNameEncoded=$(jq -rn --arg v "$templateName" '$v|@uri')
 
-./ElasticEmail --host "$host" "$apiMethod" name="$templateNameEncoded" "$apiKeyHeader"
+./ElasticEmail --host "$host" "$apiMethod" templateName="$templateNameEncoded" "$apiKeyHeader"
 ```
 
 ## Run the code

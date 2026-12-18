@@ -4,7 +4,7 @@ This guide will walk you through steps of deleting several contacts from your ac
 
 *Required Access Level: ModifyContacts*
 
-Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/contactsDeletePost
+Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/contacts/delete-contacts
 
 ## What's a contact?
 When using Elastic Email, you send emails to contacts – recipients who receive your emails. Contacts can be grouped by created segments or lists.
@@ -43,7 +43,7 @@ apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
 and create header variables for api key:
 ```bash
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 ```
 
@@ -55,8 +55,8 @@ apiMethod=contactsDeletePost
 Define JSON with emails to delete:
 
 ```bash
-json='{ 
-        Emails: ["johnsmith@domain.com"]
+json='{
+        "Emails": ["johnsmith@domain.com"]
     }'
 ```
 
@@ -75,13 +75,13 @@ host=https://api.elasticemail.com
 
 apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 
 apiMethod=contactsDeletePost
 
-json='{ 
-        Emails: ["johnsmith@domain.com"]
+json='{
+        "Emails": ["johnsmith@domain.com"]
     }'
 
 echo "$json" | ./ElasticEmail --host "$host" --content-type json "$apiMethod" - "$apiKeyHeader"
