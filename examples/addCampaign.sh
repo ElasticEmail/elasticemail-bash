@@ -4,22 +4,22 @@ host=https://api.elasticemail.com
 
 apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 
 apiMethod=campaignsPost
 
-json='{ 
-    Name: "my new campaign2", 
-    Status: "Draft", 
-    Recipients: { 
-        ListNames: ["my list name"]
+json='{
+    "Name": "my new campaign2",
+    "Status": "Draft",
+    "Recipients": {
+        "ListNames": ["my list name"]
     },
-    Content: [{
-            From: "myemail@domain.com",
-            ReplyTo: "myemail@domain.com",
-            TemplateName: "hello_template",
-            Subject: "Hello"
+    "Content": [{
+            "From": "myemail@domain.com",
+            "ReplyTo": "myemail@domain.com",
+            "TemplateName": "hello_template",
+            "Subject": "Hello"
         }]
     }'
 

@@ -1,27 +1,29 @@
 # EmailsApi
 
-All URIs are relative to */v4*
+All URIs are relative to */v5*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**emailsByMsgidViewGet**](EmailsApi.md#emailsByMsgidViewGet) | **GET** /emails/{msgid}/view | View Email
-[**emailsByTransactionidStatusGet**](EmailsApi.md#emailsByTransactionidStatusGet) | **GET** /emails/{transactionid}/status | Get Status
-[**emailsMergefilePost**](EmailsApi.md#emailsMergefilePost) | **POST** /emails/mergefile | Send Bulk Emails CSV
-[**emailsPost**](EmailsApi.md#emailsPost) | **POST** /emails | Send Bulk Emails
+[**emailsByMessageidViewGet**](EmailsApi.md#emailsByMessageidViewGet) | **GET** /emails/{messageId}/view | View Email
+[**emailsByTransactionidStatusGet**](EmailsApi.md#emailsByTransactionidStatusGet) | **GET** /emails/{transactionId}/status | Get Send Status
+[**emailsMergeFilePost**](EmailsApi.md#emailsMergeFilePost) | **POST** /emails/merge-file | Send Email To A CSV File
+[**emailsPost**](EmailsApi.md#emailsPost) | **POST** /emails | Send Bulk Email
 [**emailsTransactionalPost**](EmailsApi.md#emailsTransactionalPost) | **POST** /emails/transactional | Send Transactional Email
+[**emailsTransactionalWithAttachmentsPost**](EmailsApi.md#emailsTransactionalWithAttachmentsPost) | **POST** /emails/transactional/with-attachments | Send Transactional Email With Attachments
+[**emailsWithAttachmentsPost**](EmailsApi.md#emailsWithAttachmentsPost) | **POST** /emails/with-attachments | Send Bulk Email With Attachments
 
 
 
-## emailsByMsgidViewGet
+## emailsByMessageidViewGet
 
 View Email
 
-Returns email details for viewing or rendering. Required Access Level: None
+Returns one sent email: its content, the files it carried and what happened to it. The content of older emails is no longer kept. Required Access Level: ViewReports
 
 ### Example
 
 ```bash
-ElasticEmail emailsByMsgidViewGet msgid=value
+ElasticEmail emailsByMessageidViewGet messageId=value X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -29,11 +31,12 @@ ElasticEmail emailsByMsgidViewGet msgid=value
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **msgid** | **string** | Message identifier | [default to null]
+ **messageId** | **string** | The email's message id, as a single-recipient send or the status operation returns it. | [default to null]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-[**EmailData**](EmailData.md)
+[**EmailMessageApi5Envelope**](EmailMessageApi5Envelope.md)
 
 ### Authorization
 
@@ -42,21 +45,21 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not Applicable
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## emailsByTransactionidStatusGet
 
-Get Status
+Get Send Status
 
-Get status details of an email transaction. Required Access Level: ViewReports
+Says what has happened to a send: how far it has got, how many emails were delivered, and which recipients were not delivered and why. While the send is still going, the response's poll says when to ask again. Required Access Level: ViewReports
 
 ### Example
 
 ```bash
-ElasticEmail emailsByTransactionidStatusGet transactionid=value  showFailed=value  showSent=value  showDelivered=value  showPending=value  showOpened=value  showClicked=value  showAbuse=value  showUnsubscribed=value  showErrors=value  showMessageIDs=value
+ElasticEmail emailsByTransactionidStatusGet transactionId=value  includeRecipients=value  includeMessageIds=value X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -64,21 +67,14 @@ ElasticEmail emailsByTransactionidStatusGet transactionid=value  showFailed=valu
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **transactionid** | **string** | Transaction identifier | [default to null]
- **showFailed** | **boolean** | Include Bounced email addresses. | [optional] [default to false]
- **showSent** | **boolean** | Include Sent email addresses. | [optional] [default to false]
- **showDelivered** | **boolean** | Include all delivered email addresses. | [optional] [default to false]
- **showPending** | **boolean** | Include Ready to send email addresses. | [optional] [default to false]
- **showOpened** | **boolean** | Include Opened email addresses. | [optional] [default to false]
- **showClicked** | **boolean** | Include Clicked email addresses. | [optional] [default to false]
- **showAbuse** | **boolean** | Include Reported as abuse email addresses. | [optional] [default to false]
- **showUnsubscribed** | **boolean** | Include Unsubscribed email addresses. | [optional] [default to false]
- **showErrors** | **boolean** | Include error messages for bounced emails. | [optional] [default to false]
- **showMessageIDs** | **boolean** | Include all MessageIDs for this transaction | [optional] [default to false]
+ **transactionId** | **string** | The TransactionId the send returned. | [default to null]
+ **includeRecipients** | **boolean** | Whether to list the addresses behind each count. | [optional] [default to false]
+ **includeMessageIds** | **boolean** | Whether to list the message id of every email in the send. | [optional] [default to false]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-[**EmailJobStatus**](EmailJobStatus.md)
+[**EmailTransactionStatusApi5Envelope**](EmailTransactionStatusApi5Envelope.md)
 
 ### Authorization
 
@@ -87,29 +83,21 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not Applicable
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## emailsMergefilePost
+## emailsMergeFilePost
 
-Send Bulk Emails CSV
+Send Email To A CSV File
 
-Send to a list of contacts submitted in a CSV data file. The first column in the CSV must be the email address and the CSV must contain a header row. Additional fields can be included with a named header row and can be merged with the template using {merge} tags in the content.
-            
-             Example CSV:
-            
-             email, firstname, lastname
-             test1@gmail.com, michael, smith
-             test2@gmail.com, janet, smith
-            
-             Merge file must not be empty. Required Access Level: SendHttp
+Sends the email separately to each recipient listed in a CSV file sent with the request, each copy merged with the fields of the recipient's row. The CSV is the 'files' part whose file name the message gives as MergeFileName; any other files are attached. The response says the send was accepted; follow its poll to learn whether it was delivered. Send the request as multipart/form-data, not JSON: first a 'message' part holding the JSON metadata, then one 'files' part per file, carrying the file's raw bytes rather than base64. Required Access Level: SendHttp
 
 ### Example
 
 ```bash
-ElasticEmail emailsMergefilePost Idempotency-Key:value
+ElasticEmail emailsMergeFilePost Idempotency-Key:value X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -117,12 +105,14 @@ ElasticEmail emailsMergefilePost Idempotency-Key:value
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **mergeEmailPayload** | [**MergeEmailPayload**](MergeEmailPayload.md) | Email data |
+ **message** | [**MergeFileEmail**](MergeFileEmail.md) |  | [default to null]
+ **files** | **array[binary]** | The CSV of recipients, then any files to attach, one part per file, each with a file name. | [default to null]
  **idempotencyKey** | **string** | Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request. | [optional] [default to null]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-[**EmailSend**](EmailSend.md)
+[**EmailSendResultApi5Envelope**](EmailSendResultApi5Envelope.md)
 
 ### Authorization
 
@@ -130,22 +120,22 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: application/json
-- **Accept**: application/json
+- **Content-Type**: multipart/form-data
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## emailsPost
 
-Send Bulk Emails
+Send Bulk Email
 
-Send bulk merge email. Required Access Level: SendHttp
+Sends the email separately to each recipient, each copy merged with that recipient's fields. The response says the send was accepted; follow its poll to learn whether it was delivered. To attach files sent with the request, use /emails/with-attachments, which takes the same message as multipart/form-data. Required Access Level: SendHttp
 
 ### Example
 
 ```bash
-ElasticEmail emailsPost Idempotency-Key:value
+ElasticEmail emailsPost Idempotency-Key:value X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -153,12 +143,13 @@ ElasticEmail emailsPost Idempotency-Key:value
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **emailMessageData** | [**EmailMessageData**](EmailMessageData.md) | Email data |
+ **bulkEmail** | [**BulkEmail**](BulkEmail.md) | The email to send. |
  **idempotencyKey** | **string** | Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request. | [optional] [default to null]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-[**EmailSend**](EmailSend.md)
+[**EmailSendResultApi5Envelope**](EmailSendResultApi5Envelope.md)
 
 ### Authorization
 
@@ -167,7 +158,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -176,12 +167,12 @@ Name | Type | Description  | Notes
 
 Send Transactional Email
 
-Send transactional emails (recipients will be known to each other). Required Access Level: SendHttp
+Sends one email to a few recipients who all see one another. The response says the send was accepted; follow its poll to learn whether it was delivered. To attach files sent with the request, use the operation at /emails/transactional/with-attachments, which takes the same message as multipart/form-data. Required Access Level: SendHttp
 
 ### Example
 
 ```bash
-ElasticEmail emailsTransactionalPost Idempotency-Key:value
+ElasticEmail emailsTransactionalPost Idempotency-Key:value X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -189,12 +180,13 @@ ElasticEmail emailsTransactionalPost Idempotency-Key:value
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **emailTransactionalMessageData** | [**EmailTransactionalMessageData**](EmailTransactionalMessageData.md) | Email data |
+ **transactionalEmail** | [**TransactionalEmail**](TransactionalEmail.md) | The email to send. |
  **idempotencyKey** | **string** | Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request. | [optional] [default to null]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-[**EmailSend**](EmailSend.md)
+[**EmailSendResultApi5Envelope**](EmailSendResultApi5Envelope.md)
 
 ### Authorization
 
@@ -203,7 +195,83 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## emailsTransactionalWithAttachmentsPost
+
+Send Transactional Email With Attachments
+
+Sends one email to a few recipients who all see one another, with files attached. The response says the send was accepted; follow its poll to learn whether it was delivered. Without files to send, use /emails/transactional, which takes the same message as JSON. Send the request as multipart/form-data, not JSON: first a 'message' part holding the JSON metadata, then one 'attachments' part per file, carrying the file's raw bytes rather than base64. Required Access Level: SendHttp
+
+### Example
+
+```bash
+ElasticEmail emailsTransactionalWithAttachmentsPost Idempotency-Key:value X-ElasticEmail-ImpersonateAs:value
+```
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **message** | [**TransactionalEmail**](TransactionalEmail.md) |  | [default to null]
+ **attachments** | **array[binary]** | The files to attach, one part per file, each with a file name. | [default to null]
+ **idempotencyKey** | **string** | Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request. | [optional] [default to null]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
+
+### Return type
+
+[**EmailSendResultApi5Envelope**](EmailSendResultApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+- **Content-Type**: multipart/form-data
+- **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## emailsWithAttachmentsPost
+
+Send Bulk Email With Attachments
+
+Sends the email separately to each recipient, each copy merged with that recipient's fields, with files attached. The response says the send was accepted; follow its poll to learn whether it was delivered. Without files to send, use /emails, which takes the same message as JSON. Send the request as multipart/form-data, not JSON: first a 'message' part holding the JSON metadata, then one 'attachments' part per file, carrying the file's raw bytes rather than base64. Required Access Level: SendHttp
+
+### Example
+
+```bash
+ElasticEmail emailsWithAttachmentsPost Idempotency-Key:value X-ElasticEmail-ImpersonateAs:value
+```
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **message** | [**BulkEmail**](BulkEmail.md) |  | [default to null]
+ **attachments** | **array[binary]** | The files to attach, one part per file, each with a file name. | [default to null]
+ **idempotencyKey** | **string** | Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request. | [optional] [default to null]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
+
+### Return type
+
+[**EmailSendResultApi5Envelope**](EmailSendResultApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+- **Content-Type**: multipart/form-data
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

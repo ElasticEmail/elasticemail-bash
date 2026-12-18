@@ -1,29 +1,29 @@
 # CampaignsApi
 
-All URIs are relative to */v4*
+All URIs are relative to */v5*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**campaignsAutomationByNameTriggerPost**](CampaignsApi.md#campaignsAutomationByNameTriggerPost) | **POST** /campaigns/automation/{name}/trigger | Trigger Automation for Contact
-[**campaignsByNameDelete**](CampaignsApi.md#campaignsByNameDelete) | **DELETE** /campaigns/{name} | Delete Campaign
-[**campaignsByNameGet**](CampaignsApi.md#campaignsByNameGet) | **GET** /campaigns/{name} | Load Campaign
-[**campaignsByNamePausePut**](CampaignsApi.md#campaignsByNamePausePut) | **PUT** /campaigns/{name}/pause | Pause Campaign
-[**campaignsByNamePut**](CampaignsApi.md#campaignsByNamePut) | **PUT** /campaigns/{name} | Update Campaign
-[**campaignsGet**](CampaignsApi.md#campaignsGet) | **GET** /campaigns | Load Campaigns
+[**campaignsAutomationByAutomationnameTriggerPost**](CampaignsApi.md#campaignsAutomationByAutomationnameTriggerPost) | **POST** /campaigns/automation/{automationName}/trigger | Trigger Automation for Contact
+[**campaignsByCampaignnameDelete**](CampaignsApi.md#campaignsByCampaignnameDelete) | **DELETE** /campaigns/{campaignName} | Delete Campaign
+[**campaignsByCampaignnameGet**](CampaignsApi.md#campaignsByCampaignnameGet) | **GET** /campaigns/{campaignName} | Load Campaign
+[**campaignsByCampaignnamePausePut**](CampaignsApi.md#campaignsByCampaignnamePausePut) | **PUT** /campaigns/{campaignName}/pause | Pause Campaign
+[**campaignsByCampaignnamePut**](CampaignsApi.md#campaignsByCampaignnamePut) | **PUT** /campaigns/{campaignName} | Update Campaign
+[**campaignsGet**](CampaignsApi.md#campaignsGet) | **GET** /campaigns | List Campaigns
 [**campaignsPost**](CampaignsApi.md#campaignsPost) | **POST** /campaigns | Add Campaign
 
 
 
-## campaignsAutomationByNameTriggerPost
+## campaignsAutomationByAutomationnameTriggerPost
 
 Trigger Automation for Contact
 
-Manually trigger an Automation for a contact. Required Access Level: ModifyAutomations
+Manually starts an automation for one contact. Required Access Level: ModifyAutomations
 
 ### Example
 
 ```bash
-ElasticEmail campaignsAutomationByNameTriggerPost name=value  contactEmail=value
+ElasticEmail campaignsAutomationByAutomationnameTriggerPost automationName=value  contactEmail=value X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -31,12 +31,13 @@ ElasticEmail campaignsAutomationByNameTriggerPost name=value  contactEmail=value
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **string** |  | [default to null]
- **contactEmail** | **string** |  | [default to null]
+ **automationName** | **string** | Name of the automation to start. | [default to null]
+ **contactEmail** | **string** | Email address of the contact to enter into the automation. | [default to null]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-(empty response body)
+[**Api5Envelope**](Api5Envelope.md)
 
 ### Authorization
 
@@ -45,21 +46,21 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not Applicable
-- **Accept**: Not Applicable
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## campaignsByNameDelete
+## campaignsByCampaignnameDelete
 
 Delete Campaign
 
-Delete the specific campaign.  This does not cancel in progress email, see Cancel In Progress. Required Access Level: ModifyCampaigns
+Deletes a campaign. It does not cancel email already in progress. Required Access Level: ModifyCampaigns
 
 ### Example
 
 ```bash
-ElasticEmail campaignsByNameDelete name=value
+ElasticEmail campaignsByCampaignnameDelete campaignName=value X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -67,11 +68,12 @@ ElasticEmail campaignsByNameDelete name=value
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **string** | Name of Campaign to delete | [default to null]
+ **campaignName** | **string** | Name of the campaign to delete. | [default to null]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-(empty response body)
+[**Api5Envelope**](Api5Envelope.md)
 
 ### Authorization
 
@@ -80,21 +82,21 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not Applicable
-- **Accept**: Not Applicable
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## campaignsByNameGet
+## campaignsByCampaignnameGet
 
 Load Campaign
 
-Returns the specified campaign details. Required Access Level: ViewCampaigns
+Returns a campaign definition by name. Required Access Level: ViewCampaigns
 
 ### Example
 
 ```bash
-ElasticEmail campaignsByNameGet name=value
+ElasticEmail campaignsByCampaignnameGet campaignName=value X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -102,11 +104,12 @@ ElasticEmail campaignsByNameGet name=value
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **string** | Name of Campaign to get | [default to null]
+ **campaignName** | **string** | Name of the campaign to return. | [default to null]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-[**Campaign**](Campaign.md)
+[**CampaignDetailsApi5Envelope**](CampaignDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -115,21 +118,21 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not Applicable
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## campaignsByNamePausePut
+## campaignsByCampaignnamePausePut
 
 Pause Campaign
 
-Pauses the specific campaign, cancelling emails that are waiting to be sent. Required Access Level: ModifyCampaigns
+Stops an Active, Processing or Sending campaign. When cancellation changes the campaign, it and its pending content become Cancelled. A future scheduled or recurring campaign remains Active and the response instructs the caller to update it to Paused instead. Required Access Level: ModifyCampaigns
 
 ### Example
 
 ```bash
-ElasticEmail campaignsByNamePausePut name=value
+ElasticEmail campaignsByCampaignnamePausePut campaignName=value X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -137,11 +140,12 @@ ElasticEmail campaignsByNamePausePut name=value
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **string** | Name of Campaign to pause | [default to null]
+ **campaignName** | **string** | Name of the campaign to pause. | [default to null]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-(empty response body)
+[**CampaignDetailsApi5Envelope**](CampaignDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -150,21 +154,21 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not Applicable
-- **Accept**: Not Applicable
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## campaignsByNamePut
+## campaignsByCampaignnamePut
 
 Update Campaign
 
-Updates a previously added campaign.  Only Active and Paused campaigns can be updated. Required Access Level: ModifyCampaigns
+Replaces a Draft, Active or Paused campaign's definition. The name in the path identifies it and cannot be changed. Required Access Level: ModifyCampaigns
 
 ### Example
 
 ```bash
-ElasticEmail campaignsByNamePut name=value
+ElasticEmail campaignsByCampaignnamePut campaignName=value X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -172,12 +176,13 @@ ElasticEmail campaignsByNamePut name=value
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **string** | Name of Campaign to update | [default to null]
- **campaign** | [**Campaign**](Campaign.md) | JSON representation of a campaign |
+ **campaignName** | **string** | Name of the campaign to replace. | [default to null]
+ **campaignToSave** | [**CampaignToSave**](CampaignToSave.md) | Complete replacement definition. |
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-[**Campaign**](Campaign.md)
+[**CampaignDetailsApi5Envelope**](CampaignDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -186,21 +191,21 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## campaignsGet
 
-Load Campaigns
+List Campaigns
 
-Returns a list all of your campaigns. Limited to 1000 results. Required Access Level: ViewCampaigns
+Returns campaigns matching an optional name fragment. Follow page.next until has_more is false; unlike v4, this endpoint never silently cuts a list at one thousand records. Required Access Level: ViewCampaigns
 
 ### Example
 
 ```bash
-ElasticEmail campaignsGet  search=value  offset=value  limit=value
+ElasticEmail campaignsGet  search=value  limit=value  offset=value X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -208,13 +213,14 @@ ElasticEmail campaignsGet  search=value  offset=value  limit=value
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **search** | **string** | Text fragment used for searching in Campaign name (using the 'contains' rule) | [optional] [default to null]
- **offset** | **integer** | How many items should be returned ahead. | [optional] [default to null]
- **limit** | **integer** | Maximum number of returned items. | [optional] [default to null]
+ **search** | **string** | Optional text fragment matched against campaign names. | [optional] [default to null]
+ **limit** | **integer** | How many campaigns to return. | [optional] [default to 50]
+ **offset** | **integer** | How many campaigns to skip. | [optional] [default to 0]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-[**array[Campaign]**](Campaign.md)
+[**CampaignDetailsListApi5Envelope**](CampaignDetailsListApi5Envelope.md)
 
 ### Authorization
 
@@ -223,7 +229,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not Applicable
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -232,12 +238,12 @@ Name | Type | Description  | Notes
 
 Add Campaign
 
-Add a campaign for processing. Required Access Level: ModifyCampaigns
+Creates a campaign. An Active campaign can begin delivery immediately; create it as Draft or Paused when it needs review first. Required Access Level: ModifyCampaigns
 
 ### Example
 
 ```bash
-ElasticEmail campaignsPost
+ElasticEmail campaignsPost X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -245,11 +251,12 @@ ElasticEmail campaignsPost
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **campaign** | [**Campaign**](Campaign.md) | JSON representation of a campaign |
+ **campaignToSave** | [**CampaignToSave**](CampaignToSave.md) | Complete campaign definition. |
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-[**Campaign**](Campaign.md)
+[**CampaignDetailsApi5Envelope**](CampaignDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -258,7 +265,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

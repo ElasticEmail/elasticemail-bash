@@ -4,7 +4,7 @@ This guide will walk you through steps of loading basic delivery statistics from
 
 *Required Access Level: ViewReports*
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/statisticsGet
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/statistics/load-account-statistics
 
 ## What statistics are returned?
 When using Elastic Email you send emails to your contacts from that we create some statistics reports for you eg. number of emails sent, number of delivered messages, number of bounced messages, number of unsubscribed messages etc.
@@ -43,7 +43,7 @@ apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
 and create header variables for api key:
 ```bash
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 ```
 
@@ -63,16 +63,16 @@ toDate="2026-11-30T00:00:00" # optional
 
 Single date format: `YYYY-MM-DDThh:mm:ss`
 
-And finally, you can use the lib to make an api call. `jq` reads the counters from the JSON response. `-sS` hides cURL's progress meter but keeps its error messages, and `--fail-with-body` makes cURL exit with an error when the API answers with an HTTP error, so the script prints the API's error response and stops:
+And finally, you can use the lib to make an api call. `jq` reads the counters from the response's `data`. `-sS` hides cURL's progress meter but keeps its error messages, and `--fail-with-body` makes cURL exit with an error when the API answers with an HTTP error, so the script prints the HTTP status and the error `code` from the API's problem response and stops:
 
 ```bash
 if ! response=$(./ElasticEmail -sS --fail-with-body --host "$host" "$apiMethod" from="$fromDate" to="$toDate" "$apiKeyHeader"); then
-    echo "Loading statistics failed: $response" >&2
+    echo "Loading statistics failed: $(jq -r '"\(.status) \(.code)"' <<<"$response" 2>/dev/null || echo "$response")" >&2
     exit 1
 fi
 
 echo "Statistics from 2026-11-01 to 2026-11-30"
-jq -r '"Recipients: \(.Recipients)", "Delivered: \(.Delivered)", "Opened: \(.Opened)", "Clicked: \(.Clicked)", "Bounced: \(.Bounced)", "Unsubscribed: \(.Unsubscribed)"' <<<"$response"
+jq -r '.data | "Recipients: \(.Recipients)", "Delivered: \(.Delivered)", "Opened: \(.Opened)", "Clicked: \(.Clicked)", "Bounced: \(.Bounced)", "Unsubscribed: \(.Unsubscribed)"' <<<"$response"
 ```
 
 ## The whole code to copy and paste:
@@ -84,7 +84,7 @@ host=https://api.elasticemail.com
 
 apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 
 apiMethod=statisticsGet
@@ -93,12 +93,12 @@ fromDate="2026-11-01T00:00:00"
 toDate="2026-11-30T00:00:00" # optional
 
 if ! response=$(./ElasticEmail -sS --fail-with-body --host "$host" "$apiMethod" from="$fromDate" to="$toDate" "$apiKeyHeader"); then
-    echo "Loading statistics failed: $response" >&2
+    echo "Loading statistics failed: $(jq -r '"\(.status) \(.code)"' <<<"$response" 2>/dev/null || echo "$response")" >&2
     exit 1
 fi
 
 echo "Statistics from 2026-11-01 to 2026-11-30"
-jq -r '"Recipients: \(.Recipients)", "Delivered: \(.Delivered)", "Opened: \(.Opened)", "Clicked: \(.Clicked)", "Bounced: \(.Bounced)", "Unsubscribed: \(.Unsubscribed)"' <<<"$response"
+jq -r '.data | "Recipients: \(.Recipients)", "Delivered: \(.Delivered)", "Opened: \(.Opened)", "Clicked: \(.Clicked)", "Bounced: \(.Bounced)", "Unsubscribed: \(.Unsubscribed)"' <<<"$response"
 ```
 
 ## Run the code

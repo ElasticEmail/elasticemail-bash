@@ -3,7 +3,8 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Email** | **string** |  | [optional] [default to null]
+**Email** | **string** |  | [default to null]
+**Type** | [**SuppressionType**](SuppressionType.md) |  | [default to null]
 **FriendlyErrorMessage** | **string** |  | [optional] [default to null]
 **ErrorCode** | **integer** |  | [optional] [default to null]
 **DateUpdated** | **string** |  | [optional] [default to null]

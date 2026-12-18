@@ -4,14 +4,14 @@ This guide will walk you through the process of adding new contacts to your acco
 
 *Required Access Level: ModifyContacts*
 
-Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/contactsPost
+Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/contacts/add-contacts
 
 ## What's contact?
 When using Elastic Email, you send emails to contacts – recipients who receive your emails. Contacts can be grouped by created segments or lists.
 
 
 ## Preparation
-It's a Bash script so it's a program to be run by Unix shell. On linux (eg. Ubuntu) there's no need to install anything additional. 
+It's a Bash script so it's a program to be run by Unix shell. On linux (eg. Ubuntu) there's no need to install anything additional except `jq`, which this example uses to build the JSON body. 
 
 Create a new file eg. `script.sh`
 
@@ -44,7 +44,7 @@ apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
 and create header variables for api key:
 ```bash
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 ```
 
@@ -60,25 +60,28 @@ Specify an existing list name, otherwise new contacts will be added to all conta
 listname="New list"
 ```
 
-Create an array with new contacts.
+Create the request body with an array of new contacts in `Contacts` and the list names in `ListNames`. `jq` builds the JSON, so the list name is quoted correctly whatever it contains.
 
 You can pass an array with up to 1000 contacts.
 
 The `Email` field is mandatory, the rest is optional.
 
 ```bash
-json='[{
-        Email: "johnsmith@domain.com",
-        FirstName: "John",
-        LastName: "Smith"
-    }]'
+json=$(jq -n --arg listname "$listname" '{
+        Contacts: [{
+            Email: "johnsmith@domain.com",
+            FirstName: "John",
+            LastName: "Smith"
+        }],
+        ListNames: [$listname]
+    }')
 ```
 
 
 And finally, you can use the lib to make an api call:
 
 ```bash
-echo "$json" | ./ElasticEmail --host "$host" --content-type json "$apiMethod" - "$apiKeyHeader" listnames="$listname"
+echo "$json" | ./ElasticEmail --host "$host" --content-type json "$apiMethod" - "$apiKeyHeader"
 ```
 
 ## The whole code to copy and paste:
@@ -90,20 +93,23 @@ host=https://api.elasticemail.com
 
 apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 
 apiMethod=contactsPost
 
 listname="New list"
 
-json='[{
-        Email: "johnsmith@domain.com",
-        FirstName: "John",
-        LastName: "Smith"
-    }]'
+json=$(jq -n --arg listname "$listname" '{
+        Contacts: [{
+            Email: "johnsmith@domain.com",
+            FirstName: "John",
+            LastName: "Smith"
+        }],
+        ListNames: [$listname]
+    }')
 
-echo "$json" | ./ElasticEmail --host "$host" --content-type json "$apiMethod" - "$apiKeyHeader" listnames="$listname"
+echo "$json" | ./ElasticEmail --host "$host" --content-type json "$apiMethod" - "$apiKeyHeader"
 ```
 
 ## Run the code

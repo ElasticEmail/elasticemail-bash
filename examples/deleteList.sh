@@ -4,13 +4,13 @@ host=https://api.elasticemail.com
 
 apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 
-apiMethod=listsByNameDelete
+apiMethod=listsByListnameDelete
 
 listName="test name 3[]??[]Special_characters!@#$%^&*()222"
 
 listNameEncoded=$(jq -rn --arg v "$listName" '$v|@uri')
 
-./ElasticEmail --host "$host" "$apiMethod" name="$listNameEncoded" "$apiKeyHeader"
+./ElasticEmail --host "$host" "$apiMethod" listName="$listNameEncoded" "$apiKeyHeader"

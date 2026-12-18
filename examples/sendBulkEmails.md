@@ -4,7 +4,7 @@ This guide will walk you through steps of sending a bulk email using the Bash li
 
 *Required Access Level: SendHttp*
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/emailsPost
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/emails/send-bulk-email
 
 ## What's a bulk email?
 When using Elastic Email you send emails to your contacts. One of options is to send bulk emails. Bulk email can be described as a single email message send to a large group at once.
@@ -43,7 +43,7 @@ apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
 and create header variables for api key:
 ```bash
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 ```
 
@@ -54,7 +54,7 @@ apiMethod=emailsPost
 
 First you need to specify email details:
 - email recipients:
-    - this example demostrates merge fields usage, for each recipient `{name}` will be changed to recipient's name
+    - this example demostrates merge fields usage, for each recipient `{name}` will be changed to recipient's name, given in `Fields` as a `Name` and `Value` pair
 - email content:
     - body parts – in HTML, PlainText or in both
     - from email – it needs to be your validated email address
@@ -63,35 +63,35 @@ First you need to specify email details:
 
 ```bash
 json='{
-        Recipients: [
-            { 
-                Email: "johnsmith@domain.com", 
-                Fields: {
-                    name: "John"
-                }
+        "Recipients": [
+            {
+                "Email": "johnsmith@domain.com",
+                "Fields": [
+                    { "Name": "name", "Value": "John" }
+                ]
             }
         ],
-        Content: {
-            Body: [
+        "Content": {
+            "Body": [
                 {
-                    ContentType: "HTML",
-                    Charset: "utf-8",
-                    Content: "<strong>Hi {name}!<strong>"
+                    "ContentType": "Html",
+                    "Charset": "utf-8",
+                    "Content": "<strong>Hi {name}!<strong>"
                 },
                 {
-                    ContentType: "PlainText",
-                    Charset: "utf-8",
-                    Content: "Hi {name}!"
+                    "ContentType": "PlainText",
+                    "Charset": "utf-8",
+                    "Content": "Hi {name}!"
                 }
             ],
-            From: "myemail@domain.com",
-            Subject: "Example transactional email"
+            "From": "myemail@domain.com",
+            "Subject": "Example transactional email"
         }
     }'
 ```
 
 
-And finally, you can use the lib to make an api call. Pass an `Idempotency-Key` header with a new UUID, so the send can be retried after a timeout without delivering the email twice: a retry with the same key and the same body gets the stored response. `jq` reads the `TransactionID` from the response:
+And finally, you can use the lib to make an api call. Pass an `Idempotency-Key` header with a new UUID, so the send can be retried after a timeout without delivering the email twice: a retry with the same key and the same body gets the stored response. `jq` reads the `TransactionId` from the response's `data`:
 
 ```bash
 # One new key per send; reuse it only to retry this same send with the same body.
@@ -100,7 +100,7 @@ idempotencyKey=$(uuidgen | tr '[:upper:]' '[:lower:]')
 response=$(echo "$json" | ./ElasticEmail --host "$host" --content-type json "$apiMethod" - "$apiKeyHeader" "Idempotency-Key:$idempotencyKey")
 
 echo "$response"
-echo "TransactionID: $(jq -r .TransactionID <<<"$response")  Idempotency-Key: $idempotencyKey"
+echo "TransactionID: $(jq -r .data.TransactionId <<<"$response")  Idempotency-Key: $idempotencyKey"
 ```
 
 ## The whole code to copy and paste:
@@ -112,35 +112,35 @@ host=https://api.elasticemail.com
 
 apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 
 apiMethod=emailsPost
 
 json='{
-        Recipients: [
-            { 
-                Email: "johnsmith@domain.com", 
-                Fields: {
-                    name: "John"
-                }
+        "Recipients": [
+            {
+                "Email": "johnsmith@domain.com",
+                "Fields": [
+                    { "Name": "name", "Value": "John" }
+                ]
             }
         ],
-        Content: {
-            Body: [
+        "Content": {
+            "Body": [
                 {
-                    ContentType: "HTML",
-                    Charset: "utf-8",
-                    Content: "<strong>Hi {name}!<strong>"
+                    "ContentType": "Html",
+                    "Charset": "utf-8",
+                    "Content": "<strong>Hi {name}!<strong>"
                 },
                 {
-                    ContentType: "PlainText",
-                    Charset: "utf-8",
-                    Content: "Hi {name}!"
+                    "ContentType": "PlainText",
+                    "Charset": "utf-8",
+                    "Content": "Hi {name}!"
                 }
             ],
-            From: "myemail@domain.com",
-            Subject: "Example transactional email"
+            "From": "myemail@domain.com",
+            "Subject": "Example transactional email"
         }
     }'
 
@@ -150,7 +150,7 @@ idempotencyKey=$(uuidgen | tr '[:upper:]' '[:lower:]')
 response=$(echo "$json" | ./ElasticEmail --host "$host" --content-type json "$apiMethod" - "$apiKeyHeader" "Idempotency-Key:$idempotencyKey")
 
 echo "$response"
-echo "TransactionID: $(jq -r .TransactionID <<<"$response")  Idempotency-Key: $idempotencyKey"
+echo "TransactionID: $(jq -r .data.TransactionId <<<"$response")  Idempotency-Key: $idempotencyKey"
 ```
 
 ## Run the code

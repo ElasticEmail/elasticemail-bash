@@ -4,7 +4,7 @@ This guide will walk you through the process of adding a new template to your ac
 
 *Required Access Level: ModifyTemplates*
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/templatesPost
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/templates/add-template
 
 ## What's a template?
 When using Elastic Email you send emails to your contacts. A single template is a body of  email prepared and saved under given name. Till it's deleted it can be reused to send any number of emails.
@@ -44,7 +44,7 @@ apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
 and create header variables for api key:
 ```bash
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 ```
 
@@ -61,14 +61,14 @@ Create an object with details about new template:
 
 ```bash
 json='{
-    Name: "My new template",
-    Subject: "Default subject",
-    Body: [{
-        ContentType: "HTML",
-        Charset: "utf-8",
-        Content: "My template"
+    "Name": "My new template",
+    "Subject": "Default subject",
+    "Body": [{
+        "ContentType": "HTML",
+        "Charset": "utf-8",
+        "Content": "My template"
     }],
-    TemplateScope: "Personal",
+    "TemplateScope": "Personal"
 }'
 ```
 
@@ -88,20 +88,20 @@ host=https://api.elasticemail.com
 
 apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 
 apiMethod=templatesPost
 
 json='{
-    Name: "My new template",
-    Subject: "Default subject",
-    Body: [{
-        ContentType: "HTML",
-        Charset: "utf-8",
-        Content: "My template"
+    "Name": "My new template",
+    "Subject": "Default subject",
+    "Body": [{
+        "ContentType": "HTML",
+        "Charset": "utf-8",
+        "Content": "My template"
     }],
-    TemplateScope: "Personal",
+    "TemplateScope": "Personal"
 }'
 
 echo "$json" | ./ElasticEmail --host "$host" --content-type json "$apiMethod" - "$apiKeyHeader"

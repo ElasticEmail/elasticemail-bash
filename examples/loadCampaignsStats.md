@@ -4,7 +4,7 @@ This guide will walk you through steps of loading statistics for each campaign f
 
 *Required Access Level: ViewChannels*
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/statisticsCampaignsByNameGet
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/statistics/list-campaign-statistics
 
 ## What statistics are returned?
 When using Elastic Email you send email campaigns to your contacts. From that we create statistics reports for you eg. number of emails sent, number of delivered messages,Number of opened messages, number of unsubscribed messages, number of clicked messages etc.
@@ -43,17 +43,17 @@ apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
 and create header variables for api key:
 ```bash
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 ```
 
 Define a method that will be used:
 ```
-apiMethod=apiMethod=statisticsCampaignsGet
+apiMethod=statisticsCampaignsGet
 ```
 
 Campaigns statistics reponse is paginated you need to specfiy pagination options:
-- limit – maximum returned items, `limit = 0` means to return everything till the end of the list
+- limit – maximum returned items, from 1 to 1000 (50 when left out)
 - offset – how many items should be skipped from begging
 
 Eg. to return first 20 elements specify pagination options as follows
@@ -64,19 +64,17 @@ Eg. to return first 20 elements specify pagination options as follows
 };
 ```
 
-Let's fetch everthing:
+Let's fetch the first 20:
 
-```javascript
-const pageinationOptions = {
-    limit: 0,
-    offset: 0,
-};
+```bash
+limit=20
+offset=0
 ```
 
 And finally, you can use the lib to make an api call:
 
 ```bash
-./ElasticEmail --host "$host" "$apiMethod" name="$listNameEncoded" "$apiKeyHeader"
+./ElasticEmail --host "$host" "$apiMethod" limit="${limit}"  offset="${offset}" "$apiKeyHeader"
 ```
 
 ## The whole code to copy and paste:
@@ -88,12 +86,12 @@ host=https://api.elasticemail.com
 
 apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 
 apiMethod=statisticsCampaignsGet
 
-limit=0
+limit=20
 offset=0
 
 ./ElasticEmail --host "$host" "$apiMethod" limit="${limit}"  offset="${offset}" "$apiKeyHeader"

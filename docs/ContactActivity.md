@@ -3,10 +3,10 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TotalSent** | **integer** |  | [optional] [default to null]
-**TotalOpened** | **integer** |  | [optional] [default to null]
-**TotalClicked** | **integer** |  | [optional] [default to null]
-**TotalFailed** | **integer** |  | [optional] [default to null]
+**TotalSent** | **integer** |  | [default to null]
+**TotalFailed** | **integer** |  | [default to null]
+**TotalOpened** | **integer** |  | [default to null]
+**TotalClicked** | **integer** |  | [default to null]
 **LastSent** | **string** |  | [optional] [default to null]
 **LastOpened** | **string** |  | [optional] [default to null]
 **LastClicked** | **string** |  | [optional] [default to null]

@@ -4,17 +4,20 @@ host=https://api.elasticemail.com
 
 apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 
 apiMethod=contactsPost
 
 listname="New list"
 
-json='[{
-        Email: "johnsmith@domain.com",
-        FirstName: "John",
-        LastName: "Smith"
-    }]'
+json=$(jq -n --arg listname "$listname" '{
+        Contacts: [{
+            Email: "johnsmith@domain.com",
+            FirstName: "John",
+            LastName: "Smith"
+        }],
+        ListNames: [$listname]
+    }')
 
-echo "$json" | ./ElasticEmail --host "$host" --content-type json "$apiMethod" - "$apiKeyHeader" listnames="$listname"
+echo "$json" | ./ElasticEmail --host "$host" --content-type json "$apiMethod" - "$apiKeyHeader"

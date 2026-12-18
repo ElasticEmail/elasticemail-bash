@@ -4,7 +4,7 @@ This guide will walk you through the process of creating a new campaign using th
 
 *Required Access Level: ModifyCampaigns*
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/campaignsPost
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/campaigns/add-campaign
 
 ## What's a campaign?
 When using Elastic Email, when you send an email to any group of contacts we call that a "campaign".
@@ -45,13 +45,13 @@ apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
 and create header variables for api key:
 ```bash
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 ```
 
 Define a method that will be used:
 ```
-apiMethod=contactsExportPost
+apiMethod=campaignsPost
 ```
 
 Create an example campaign object:
@@ -65,17 +65,17 @@ Because we define `Status` as `Draft`, so in this case it will be postponed and 
 
 
 ```bash
-json='{ 
-    Name: "my new campaign2", 
-    Status: "Draft", 
-    Recipients: { 
-        ListNames: ["my list name"]
+json='{
+    "Name": "my new campaign2",
+    "Status": "Draft",
+    "Recipients": {
+        "ListNames": ["my list name"]
     },
-    Content: [{
-            From: "myemail@domain.com",
-            ReplyTo: "myemail@domain.com",
-            TemplateName: "hello_template",
-            Subject: "Hello"
+    "Content": [{
+            "From": "myemail@domain.com",
+            "ReplyTo": "myemail@domain.com",
+            "TemplateName": "hello_template",
+            "Subject": "Hello"
         }]
     }'
 ```
@@ -96,22 +96,22 @@ host=https://api.elasticemail.com
 
 apiKey="${ELASTICEMAIL_API_KEY:?set ELASTICEMAIL_API_KEY}"
 
-apiKeyHeaderName=X-ElasticEmail-ApiKey
+apiKeyHeaderName=X-Auth-Token
 apiKeyHeader=$apiKeyHeaderName:$apiKey
 
 apiMethod=campaignsPost
 
-json='{ 
-    Name: "my new campaign2", 
-    Status: "Draft", 
-    Recipients: { 
-        ListNames: ["my list name"]
+json='{
+    "Name": "my new campaign2",
+    "Status": "Draft",
+    "Recipients": {
+        "ListNames": ["my list name"]
     },
-    Content: [{
-            From: "myemail@domain.com",
-            ReplyTo: "myemail@domain.com",
-            TemplateName: "hello_template",
-            Subject: "Hello"
+    "Content": [{
+            "From": "myemail@domain.com",
+            "ReplyTo": "myemail@domain.com",
+            "TemplateName": "hello_template",
+            "Subject": "Hello"
         }]
     }'
 

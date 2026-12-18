@@ -1,27 +1,27 @@
 # SegmentsApi
 
-All URIs are relative to */v4*
+All URIs are relative to */v5*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**segmentsByNameDelete**](SegmentsApi.md#segmentsByNameDelete) | **DELETE** /segments/{name} | Delete Segment
-[**segmentsByNameGet**](SegmentsApi.md#segmentsByNameGet) | **GET** /segments/{name} | Load Segment
-[**segmentsByNamePut**](SegmentsApi.md#segmentsByNamePut) | **PUT** /segments/{name} | Update Segment
-[**segmentsGet**](SegmentsApi.md#segmentsGet) | **GET** /segments | Load Segments
+[**segmentsBySegmentnameDelete**](SegmentsApi.md#segmentsBySegmentnameDelete) | **DELETE** /segments/{segmentName} | Delete Segment
+[**segmentsBySegmentnameGet**](SegmentsApi.md#segmentsBySegmentnameGet) | **GET** /segments/{segmentName} | Get Segment
+[**segmentsBySegmentnamePatch**](SegmentsApi.md#segmentsBySegmentnamePatch) | **PATCH** /segments/{segmentName} | Update Segment
+[**segmentsGet**](SegmentsApi.md#segmentsGet) | **GET** /segments | List Segments
 [**segmentsPost**](SegmentsApi.md#segmentsPost) | **POST** /segments | Add Segment
 
 
 
-## segmentsByNameDelete
+## segmentsBySegmentnameDelete
 
 Delete Segment
 
-Delete an existing segment. Required Access Level: ModifyContacts
+Permanently deletes a segment. Its contacts are not changed. The built-in segment 'All Contacts' cannot be deleted. Required Access Level: ModifyContacts
 
 ### Example
 
 ```bash
-ElasticEmail segmentsByNameDelete name=value
+ElasticEmail segmentsBySegmentnameDelete segmentName=value X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -29,11 +29,12 @@ ElasticEmail segmentsByNameDelete name=value
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **string** | Name of your segment. | [default to null]
+ **segmentName** | **string** | Exact segment name. | [default to null]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-(empty response body)
+[**Api5Envelope**](Api5Envelope.md)
 
 ### Authorization
 
@@ -42,21 +43,21 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not Applicable
-- **Accept**: Not Applicable
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## segmentsByNameGet
+## segmentsBySegmentnameGet
 
-Load Segment
+Get Segment
 
-Returns details for the specified segment. Required Access Level: ViewContacts
+Returns one segment. The name 'All Contacts' returns the built-in segment of every contact, which every account has. An account without marketing features has no other segments. Required Access Level: ViewContacts
 
 ### Example
 
 ```bash
-ElasticEmail segmentsByNameGet name=value
+ElasticEmail segmentsBySegmentnameGet segmentName=value X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -64,11 +65,12 @@ ElasticEmail segmentsByNameGet name=value
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **string** | Name of the segment you want to load. Will load all contacts if the 'All Contacts' name has been provided | [default to null]
+ **segmentName** | **string** | Exact segment name. | [default to null]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-[**Segment**](Segment.md)
+[**SegmentDetailsApi5Envelope**](SegmentDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -77,21 +79,21 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not Applicable
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## segmentsByNamePut
+## segmentsBySegmentnamePatch
 
 Update Segment
 
-Rename or change RULE for your segment. Required Access Level: ModifyContacts
+Renames a segment or changes its rule. Only the fields in the body change: a field left out, or sent as null, keeps its current value. A new rule needs at least one complete condition, as when the segment is created. Campaigns that use the segment follow a rename. The built-in segment 'All Contacts' cannot be changed. Required Access Level: ModifyContacts
 
 ### Example
 
 ```bash
-ElasticEmail segmentsByNamePut name=value
+ElasticEmail segmentsBySegmentnamePatch segmentName=value X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -99,12 +101,13 @@ ElasticEmail segmentsByNamePut name=value
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **string** | Name of your segment. | [default to null]
- **segmentPayload** | [**SegmentPayload**](SegmentPayload.md) |  |
+ **segmentName** | **string** | Exact current segment name. | [default to null]
+ **segmentChanges** | [**SegmentChanges**](SegmentChanges.md) | Values to change. |
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-[**Segment**](Segment.md)
+[**SegmentDetailsApi5Envelope**](SegmentDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -113,21 +116,21 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## segmentsGet
 
-Load Segments
+List Segments
 
-Returns a list of all your available Segments. Required Access Level: ViewContacts
+Returns the account's segments, oldest first. The built-in segment 'All Contacts' is not listed; read it by name. An account without marketing features has no segments. Required Access Level: ViewContacts
 
 ### Example
 
 ```bash
-ElasticEmail segmentsGet  limit=value  offset=value
+ElasticEmail segmentsGet  limit=value  offset=value X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -135,12 +138,13 @@ ElasticEmail segmentsGet  limit=value  offset=value
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **limit** | **integer** | Maximum number of returned items. | [optional] [default to null]
- **offset** | **integer** | How many items should be returned ahead. | [optional] [default to null]
+ **limit** | **integer** | How many segments to return. | [optional] [default to 50]
+ **offset** | **integer** | How many segments to skip. | [optional] [default to 0]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-[**array[Segment]**](Segment.md)
+[**SegmentDetailsListApi5Envelope**](SegmentDetailsListApi5Envelope.md)
 
 ### Authorization
 
@@ -149,7 +153,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not Applicable
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -158,12 +162,12 @@ Name | Type | Description  | Notes
 
 Add Segment
 
-Add a new segment, based on specified RULE. Required Access Level: ModifyContacts
+Creates a segment from a rule with at least one complete condition. A rule with none, such as All, would select every contact and is refused: campaigns reach every contact through the built-in segment 'All Contacts'. Required Access Level: ModifyContacts
 
 ### Example
 
 ```bash
-ElasticEmail segmentsPost
+ElasticEmail segmentsPost X-ElasticEmail-ImpersonateAs:value
 ```
 
 ### Parameters
@@ -171,11 +175,12 @@ ElasticEmail segmentsPost
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **segmentPayload** | [**SegmentPayload**](SegmentPayload.md) |  |
+ **segmentToAdd** | [**SegmentToAdd**](SegmentToAdd.md) | The segment to create. |
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. | [optional] [default to null]
 
 ### Return type
 
-[**Segment**](Segment.md)
+[**SegmentDetailsApi5Envelope**](SegmentDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -184,7 +189,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

@@ -297,106 +297,121 @@ case $state in
   ops)
     # Operations
     _values "Operations" \
-            "accountGet[Load Account]"             "accountsGet[Load Available Accounts]"             "campaignsAutomationByNameTriggerPost[Trigger Automation for Contact]" \
-            "campaignsByNameDelete[Delete Campaign]" \
-            "campaignsByNameGet[Load Campaign]" \
-            "campaignsByNamePausePut[Pause Campaign]" \
-            "campaignsByNamePut[Update Campaign]" \
-            "campaignsGet[Load Campaigns]" \
+            "campaignsAutomationByAutomationnameTriggerPost[Trigger Automation for Contact]" \
+            "campaignsByCampaignnameDelete[Delete Campaign]" \
+            "campaignsByCampaignnameGet[Load Campaign]" \
+            "campaignsByCampaignnamePausePut[Pause Campaign]" \
+            "campaignsByCampaignnamePut[Update Campaign]" \
+            "campaignsGet[List Campaigns]" \
             "campaignsPost[Add Campaign]"             "contactsByEmailDelete[Delete Contact]" \
-            "contactsByEmailGet[Load Contact]" \
-            "contactsByEmailPut[Update Contact]" \
-            "contactsDeletePost[Delete Contacts Bulk]" \
-            "contactsExportByIdStatusGet[Check Export Status]" \
+            "contactsByEmailGet[Get Contact]" \
+            "contactsByEmailHistoryGet[Load Contact History]" \
+            "contactsByEmailPatch[Update Contact]" \
+            "contactsDeleteByRulePost[Delete Contacts by Rule]" \
+            "contactsDeletePost[Delete Contacts]" \
+            "contactsExportAllPost[Export All Contacts]" \
+            "contactsExportByIdStatusGet[Get Contact Export Status]" \
+            "contactsExportByRulePost[Export Contacts by Rule]" \
             "contactsExportPost[Export Contacts]" \
-            "contactsGet[Load Contacts]" \
-            "contactsImportPost[Upload Contacts]" \
-            "contactsPost[Add Contact]"             "domainsByDomainDelete[Delete Domain]" \
+            "contactsGet[List Contacts]" \
+            "contactsImportFromUrlPost[Import Contacts from URL]" \
+            "contactsImportPost[Import Contacts]" \
+            "contactsPost[Add Contacts]"             "domainsByDomainDelete[Delete Domain]" \
+            "domainsByDomainDkimPost[Generate DKIM Keys]" \
             "domainsByDomainGet[Load Domain]" \
             "domainsByDomainPut[Update Domain]" \
-            "domainsByDomainRestrictedGet[Check for domain restriction]" \
+            "domainsByDomainRestrictedGet[Check Domain Restriction]" \
             "domainsByDomainVerificationPut[Verify Domain]" \
-            "domainsByEmailDefaultPatch[Set Default]" \
-            "domainsGet[Load Domains]" \
-            "domainsPost[Add Domain]"             "emailsByMsgidViewGet[View Email]" \
-            "emailsByTransactionidStatusGet[Get Status]" \
-            "emailsMergefilePost[Send Bulk Emails CSV]" \
-            "emailsPost[Send Bulk Emails]" \
-            "emailsTransactionalPost[Send Transactional Email]"             "eventsByTransactionidGet[Load Email Events]" \
+            "domainsByEmailDefaultPatch[Set Default Sender]" \
+            "domainsGet[List Domains]" \
+            "domainsPost[Add Domain]"             "emailsByMessageidViewGet[View Email]" \
+            "emailsByTransactionidStatusGet[Get Send Status]" \
+            "emailsMergeFilePost[Send Email To A CSV File]" \
+            "emailsPost[Send Bulk Email]" \
+            "emailsTransactionalPost[Send Transactional Email]" \
+            "emailsTransactionalWithAttachmentsPost[Send Transactional Email With Attachments]" \
+            "emailsWithAttachmentsPost[Send Bulk Email With Attachments]"             "eventsByTransactionidGet[List Transaction Events]" \
             "eventsChannelsByNameExportPost[Export Channel Events]" \
-            "eventsChannelsByNameGet[Load Channel Events]" \
-            "eventsChannelsExportByIdStatusGet[Check Channel Export Status]" \
-            "eventsExportByIdStatusGet[Check Export Status]" \
+            "eventsChannelsByNameGet[List Channel Events]" \
+            "eventsChannelsExportByIdStatusGet[Get Channel Event Export Status]" \
+            "eventsExportByIdStatusGet[Get Event Export Status]" \
             "eventsExportPost[Export Events]" \
-            "eventsGet[Load Events]"             "filesByNameDelete[Delete File]" \
+            "eventsGet[List Events]" \
+            "eventsMessagesByMsgidGet[Load Message Event History]"             "filesByNameDelete[Delete File]" \
             "filesByNameGet[Download File]" \
             "filesByNameInfoGet[Load File Details]" \
             "filesGet[List Files]" \
-            "filesPost[Upload File]"             "inboundrouteByIdDelete[Delete Route]" \
-            "inboundrouteByIdGet[Get Route]" \
-            "inboundrouteByIdPut[Update Route]" \
-            "inboundrouteGet[Get Routes]" \
-            "inboundrouteOrderPut[Update Sorting]" \
-            "inboundroutePost[Create Route]"             "listsByListnameContactsGet[Load Contacts in List]" \
-            "listsByNameContactsPost[Add Contacts to List]" \
-            "listsByNameContactsRemovePost[Remove Contacts from List]" \
-            "listsByNameDelete[Delete List]" \
-            "listsByNameGet[Load List]" \
-            "listsByNamePut[Update List]" \
-            "listsGet[Load Lists]" \
-            "listsPost[Add List]"             "securityApikeysByNameDelete[Delete ApiKey]" \
-            "securityApikeysByNameGet[Load ApiKey]" \
-            "securityApikeysByNamePut[Update ApiKey]" \
-            "securityApikeysGet[List ApiKeys]" \
-            "securityApikeysPost[Add ApiKey]" \
+            "filesPost[Upload File]"             "inboundroutesByRouteidDelete[Delete Inbound Route]" \
+            "inboundroutesByRouteidGet[Load Inbound Route]" \
+            "inboundroutesByRouteidPatch[Update Inbound Route]" \
+            "inboundroutesGet[List Inbound Routes]" \
+            "inboundroutesOrderPut[Change Inbound Route Order]" \
+            "inboundroutesPost[Add Inbound Route]"             "listsByListnameContactsAllPost[Add All Contacts to List]" \
+            "listsByListnameContactsByRulePost[Add Contacts to List by Rule]" \
+            "listsByListnameContactsGet[List Contacts in List]" \
+            "listsByListnameContactsPost[Add Contacts to List]" \
+            "listsByListnameContactsRemoveAllPost[Remove All Contacts from List]" \
+            "listsByListnameContactsRemoveByRulePost[Remove Contacts from List by Rule]" \
+            "listsByListnameContactsRemovePost[Remove Contacts from List]" \
+            "listsByListnameDelete[Delete List]" \
+            "listsByListnameGet[Get List]" \
+            "listsByListnamePatch[Update List]" \
+            "listsGet[List Lists]" \
+            "listsPost[Add List]"             "securityApikeysByNameDelete[Delete API Key]" \
+            "securityApikeysByNameGet[Load API Key]" \
+            "securityApikeysByNamePatch[Update API Key]" \
+            "securityApikeysGet[List API Keys]" \
+            "securityApikeysPost[Add API Key]" \
             "securitySmtpByNameDelete[Delete SMTP Credential]" \
             "securitySmtpByNameGet[Load SMTP Credential]" \
-            "securitySmtpByNamePut[Update SMTP Credential]" \
+            "securitySmtpByNamePatch[Update SMTP Credential]" \
             "securitySmtpGet[List SMTP Credentials]" \
-            "securitySmtpPost[Add SMTP Credential]"             "segmentsByNameDelete[Delete Segment]" \
-            "segmentsByNameGet[Load Segment]" \
-            "segmentsByNamePut[Update Segment]" \
-            "segmentsGet[Load Segments]" \
-            "segmentsPost[Add Segment]"             "statisticsCampaignsByNameGet[Load Campaign Stats]" \
-            "statisticsCampaignsGet[Load Campaigns Stats]" \
-            "statisticsChannelsByNameGet[Load Channel Stats]" \
-            "statisticsChannelsGet[Load Channels Stats]" \
-            "statisticsGet[Load Statistics]"             "subaccountsByEmailApikeyGet[Get SubAccount ApiKey]" \
-            "subaccountsByEmailCreditsPatch[Add, Subtract Email Credits]" \
-            "subaccountsByEmailDelete[Delete SubAccount]" \
-            "subaccountsByEmailGet[Load SubAccount]" \
-            "subaccountsByEmailSettingsEmailPut[Update SubAccount Email Settings]" \
-            "subaccountsGet[Load SubAccounts]" \
-            "subaccountsPost[Add SubAccount]"             "suppressionsBouncesGet[Get Bounce List]" \
-            "suppressionsBouncesImportPost[Add Bounces Async]" \
-            "suppressionsBouncesPost[Add Bounces]" \
+            "securitySmtpPost[Add SMTP Credential]"             "segmentsBySegmentnameDelete[Delete Segment]" \
+            "segmentsBySegmentnameGet[Get Segment]" \
+            "segmentsBySegmentnamePatch[Update Segment]" \
+            "segmentsGet[List Segments]" \
+            "segmentsPost[Add Segment]"             "statisticsCampaignsByNameGet[Load Campaign Statistics]" \
+            "statisticsCampaignsGet[List Campaign Statistics]" \
+            "statisticsChannelsByNameGet[Load Channel Statistics]" \
+            "statisticsChannelsGet[List Channel Statistics]" \
+            "statisticsGet[Load Account Statistics]"             "subaccountsByEmailCreditsPatch[Change Subaccount Credits]" \
+            "subaccountsByEmailDelete[Request Subaccount Deletion]" \
+            "subaccountsByEmailGet[Load Subaccount]" \
+            "subaccountsByEmailSettingsEmailPatch[Update Subaccount Email Settings]" \
+            "subaccountsGet[List Subaccounts]" \
+            "subaccountsPost[Add Subaccount]"             "suppressionsBouncesGet[List Bounced Suppressions]" \
+            "suppressionsBouncesImportPost[Import Bounced Suppressions]" \
+            "suppressionsBouncesPost[Add Bounced Suppressions]" \
             "suppressionsByEmailDelete[Delete Suppression]" \
             "suppressionsByEmailGet[Get Suppression]" \
-            "suppressionsComplaintsGet[Get Complaints List]" \
-            "suppressionsComplaintsImportPost[Add Complaints Async]" \
-            "suppressionsComplaintsPost[Add Complaints]" \
-            "suppressionsGet[Get Suppressions]" \
-            "suppressionsUnsubscribesGet[Get Unsubscribes List]" \
-            "suppressionsUnsubscribesImportPost[Add Unsubscribes Async]" \
-            "suppressionsUnsubscribesPost[Add Unsubscribes]"             "templatesByNameDelete[Delete Template]" \
-            "templatesByNameGet[Load Template]" \
-            "templatesByNamePut[Update Template]" \
-            "templatesGet[Load Templates]" \
-            "templatesPost[Add Template]"             "verificationsByEmailDelete[Delete Email Verification Result]" \
-            "verificationsByEmailGet[Get Email Verification Result]" \
+            "suppressionsComplaintsGet[List Complaint Suppressions]" \
+            "suppressionsComplaintsImportPost[Import Complaint Suppressions]" \
+            "suppressionsComplaintsPost[Add Complaint Suppressions]" \
+            "suppressionsGet[List Suppressions]" \
+            "suppressionsPost[Add Suppressions]" \
+            "suppressionsUnsubscribesGet[List Unsubscribed Suppressions]" \
+            "suppressionsUnsubscribesImportPost[Import Unsubscribed Suppressions]" \
+            "suppressionsUnsubscribesPost[Add Unsubscribed Suppressions]"             "templatesByTemplatenameDelete[Delete Template]" \
+            "templatesByTemplatenameGet[Get Template]" \
+            "templatesByTemplatenamePut[Update Template]" \
+            "templatesCategoriesListGet[List Templates by Category]" \
+            "templatesGet[List Templates]" \
+            "templatesPost[Add Template]"             "verificationsByEmailDelete[Delete Email Verification]" \
+            "verificationsByEmailGet[Get Email Verification]" \
             "verificationsByEmailPost[Verify Email]" \
-            "verificationsFilesByIdDelete[Delete File Verification Result]" \
-            "verificationsFilesByIdResultDownloadGet[Download File Verification Result]" \
-            "verificationsFilesByIdResultGet[Get Detailed File Verification Result]" \
-            "verificationsFilesByIdVerificationPost[Start verification]" \
-            "verificationsFilesPost[Upload File with Emails]" \
-            "verificationsFilesResultGet[Get Files Verification Results]" \
-            "verificationsGet[Get Emails Verification Results]"             "webhookByPublicidDelete[Delete Webhook]" \
-            "webhookByPublicidGet[Load Webhook]" \
-            "webhookByPublicidPut[Update Webhook]" \
-            "webhookByPublicidSecretRotatePost[Rotate Webhook Secret]" \
-            "webhookGet[Load Webhooks]" \
-            "webhookPost[Add Webhook]" \
+            "verificationsFilesByIdDelete[Delete Verification File]" \
+            "verificationsFilesByIdDownloadGet[Get Verification File Download]" \
+            "verificationsFilesByIdGet[Get Verification File]" \
+            "verificationsFilesByIdResultsGet[List Verification File Results]" \
+            "verificationsFilesByIdStartPost[Start Verification File]" \
+            "verificationsFilesGet[List Verification Files]" \
+            "verificationsFilesPost[Upload Verification File]" \
+            "verificationsGet[List Email Verifications]"             "webhooksByWebhookidDelete[Delete Webhook]" \
+            "webhooksByWebhookidGet[Load Webhook]" \
+            "webhooksByWebhookidPatch[Update Webhook]" \
+            "webhooksByWebhookidSecretRotatePost[Rotate Webhook Signing Secret]" \
+            "webhooksGet[List Webhooks]" \
+            "webhooksPost[Add Webhook]" \
 
     _arguments "(--help)--help[Print information about operation]"
 
@@ -404,232 +419,282 @@ case $state in
     ;;
   args)
     case $line[1] in
-      accountGet)
+      campaignsAutomationByAutomationnameTriggerPost)
         local -a _op_arguments
         _op_arguments=(
-                              )
+          "automationName=:[PATH] Name of the automation to start."
+          "contactEmail=:[QUERY] Email address of the contact to enter into the automation."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      accountsGet)
+      campaignsByCampaignnameDelete)
         local -a _op_arguments
         _op_arguments=(
-                    "limit=:[QUERY] Maximum number of accounts to return. Use 0 to return all accounts. Must not be negative."
-"offset=:[QUERY] Number of accounts to skip. Must not be negative."
-          )
+          "campaignName=:[PATH] Name of the campaign to delete."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      campaignsAutomationByNameTriggerPost)
+      campaignsByCampaignnameGet)
         local -a _op_arguments
         _op_arguments=(
-          "name=:[PATH] "
-          "contactEmail=:[QUERY] "
-          )
+          "campaignName=:[PATH] Name of the campaign to return."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      campaignsByNameDelete)
+      campaignsByCampaignnamePausePut)
         local -a _op_arguments
         _op_arguments=(
-          "name=:[PATH] Name of Campaign to delete"
-                    )
+          "campaignName=:[PATH] Name of the campaign to pause."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      campaignsByNameGet)
+      campaignsByCampaignnamePut)
         local -a _op_arguments
         _op_arguments=(
-          "name=:[PATH] Name of Campaign to get"
-                    )
-        _describe -t actions 'operations' _op_arguments -S '' && ret=0
-        ;;
-      campaignsByNamePausePut)
-        local -a _op_arguments
-        _op_arguments=(
-          "name=:[PATH] Name of Campaign to pause"
-                    )
-        _describe -t actions 'operations' _op_arguments -S '' && ret=0
-        ;;
-      campaignsByNamePut)
-        local -a _op_arguments
-        _op_arguments=(
-          "name=:[PATH] Name of Campaign to update"
-                    )
+          "campaignName=:[PATH] Name of the campaign to replace."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       campaignsGet)
         local -a _op_arguments
         _op_arguments=(
-                    "search=:[QUERY] Text fragment used for searching in Campaign name (using the &#39;contains&#39; rule)"
-"offset=:[QUERY] How many items should be returned ahead."
-"limit=:[QUERY] Maximum number of returned items."
-          )
+                    "search=:[QUERY] Optional text fragment matched against campaign names."
+"limit=:[QUERY] How many campaigns to return."
+"offset=:[QUERY] How many campaigns to skip."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       campaignsPost)
         local -a _op_arguments
         _op_arguments=(
-                              )
+                              "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       contactsByEmailDelete)
         local -a _op_arguments
         _op_arguments=(
-          "email=:[PATH] Proper email address."
-                    )
+          "email=:[PATH] The contact&#39;s email address."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       contactsByEmailGet)
         local -a _op_arguments
         _op_arguments=(
-          "email=:[PATH] Proper email address."
-                    )
+          "email=:[PATH] The contact&#39;s email address."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      contactsByEmailPut)
+      contactsByEmailHistoryGet)
         local -a _op_arguments
         _op_arguments=(
-          "email=:[PATH] Proper email address."
-                    )
+          "email=:[PATH] The contact&#39;s email address."
+          "limit=:[QUERY] How many events to return."
+"offset=:[QUERY] How many events to skip."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
+        _describe -t actions 'operations' _op_arguments -S '' && ret=0
+        ;;
+      contactsByEmailPatch)
+        local -a _op_arguments
+        _op_arguments=(
+          "email=:[PATH] The contact&#39;s email address."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
+        _describe -t actions 'operations' _op_arguments -S '' && ret=0
+        ;;
+      contactsDeleteByRulePost)
+        local -a _op_arguments
+        _op_arguments=(
+                              "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       contactsDeletePost)
         local -a _op_arguments
         _op_arguments=(
-                              )
+                              "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
+        _describe -t actions 'operations' _op_arguments -S '' && ret=0
+        ;;
+      contactsExportAllPost)
+        local -a _op_arguments
+        _op_arguments=(
+                    "fileFormat=:[QUERY] The file&#39;s format."
+"compressionFormat=:[QUERY] The file&#39;s compression."
+"fileName=:[QUERY] The file&#39;s name; the format&#39;s extension is added when missing. contacts.csv, for example, when left out."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       contactsExportByIdStatusGet)
         local -a _op_arguments
         _op_arguments=(
-          "id=:[PATH] ID of the exported file"
-                    )
+          "id=:[PATH] The export&#39;s id, as the export operation returned it."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
+        _describe -t actions 'operations' _op_arguments -S '' && ret=0
+        ;;
+      contactsExportByRulePost)
+        local -a _op_arguments
+        _op_arguments=(
+                    "fileFormat=:[QUERY] The file&#39;s format."
+"compressionFormat=:[QUERY] The file&#39;s compression."
+"fileName=:[QUERY] The file&#39;s name; the format&#39;s extension is added when missing. contacts.csv, for example, when left out."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       contactsExportPost)
         local -a _op_arguments
         _op_arguments=(
-                    "fileFormat=:[QUERY] Format of the exported file"
-"rule=:[QUERY] Query used for filtering."
-"emails=:[QUERY] Comma delimited list of contact emails"
-"compressionFormat=:[QUERY] FileResponse compression format. None or Zip."
-"fileName=:[QUERY] Name of your file including extension."
-          )
+                    "fileFormat=:[QUERY] The file&#39;s format."
+"compressionFormat=:[QUERY] The file&#39;s compression."
+"fileName=:[QUERY] The file&#39;s name; the format&#39;s extension is added when missing. contacts.csv, for example, when left out."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       contactsGet)
         local -a _op_arguments
         _op_arguments=(
-                    "limit=:[QUERY] Maximum number of returned items."
-"offset=:[QUERY] How many items should be returned ahead."
-          )
+                    "limit=:[QUERY] How many contacts to return."
+"offset=:[QUERY] How many contacts to skip. offset + limit can be at most 100,000."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
+        _describe -t actions 'operations' _op_arguments -S '' && ret=0
+        ;;
+      contactsImportFromUrlPost)
+        local -a _op_arguments
+        _op_arguments=(
+                              "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       contactsImportPost)
         local -a _op_arguments
         _op_arguments=(
-                    "listName=:[QUERY] Name of an existing list to add these contacts to"
-"encodingName=:[QUERY] In what encoding the file is uploaded"
-"fileUrl=:[QUERY] Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one."
-          )
+                    "listName=:[QUERY] The exact name of an existing list to add the contacts to. Leave out to add them to no list."
+"encodingName=:[QUERY] The file&#39;s text encoding, such as utf-8 or iso-8859-1; utf-8 when left out."
+          "Content-Disposition\::[HEADER] The file&#39;s name, as attachment; filename&#x3D;\&quot;name.ext\&quot; (or filename*&#x3D; for a non-ASCII name)."
+"X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       contactsPost)
         local -a _op_arguments
         _op_arguments=(
-                    "listnames=:[QUERY] Names of lists to which the uploaded contacts should be added to"
-          )
+                              "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       domainsByDomainDelete)
         local -a _op_arguments
         _op_arguments=(
-          "domain=:[PATH] Name of the given domain"
-                    )
+          "domain=:[PATH] Domain name, e.g. example.com"
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
+        _describe -t actions 'operations' _op_arguments -S '' && ret=0
+        ;;
+      domainsByDomainDkimPost)
+        local -a _op_arguments
+        _op_arguments=(
+          "domain=:[PATH] Domain name, e.g. example.com"
+          "selector=:[QUERY] DKIM selector the record is published under. Defaults to \&quot;api\&quot;."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       domainsByDomainGet)
         local -a _op_arguments
         _op_arguments=(
-          "domain=:[PATH] Name of the given domain"
-                    )
+          "domain=:[PATH] Domain name, e.g. example.com"
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       domainsByDomainPut)
         local -a _op_arguments
         _op_arguments=(
-          "domain=:[PATH] Name of the given domain"
-                    )
+          "domain=:[PATH] Domain name, e.g. example.com"
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       domainsByDomainRestrictedGet)
         local -a _op_arguments
         _op_arguments=(
-          "domain=:[PATH] Name of the given domain"
-                    )
+          "domain=:[PATH] Domain name, e.g. example.com"
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       domainsByDomainVerificationPut)
         local -a _op_arguments
         _op_arguments=(
-          "domain=:[PATH] Name of the given domain"
-                    )
+          "domain=:[PATH] Domain name, e.g. example.com"
+          "trackingType=:[QUERY] Tracking set-up to verify against"
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       domainsByEmailDefaultPatch)
         local -a _op_arguments
         _op_arguments=(
-          "email=:[PATH] Default email sender, example: mail@yourdomain.com"
-                    )
+          "email=:[PATH] Address to send from by default, e.g. mail@example.com"
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       domainsGet)
         local -a _op_arguments
         _op_arguments=(
-                              )
+                    "limit=:[QUERY] How many domains to return."
+"offset=:[QUERY] How many domains to skip."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       domainsPost)
         local -a _op_arguments
         _op_arguments=(
-                              )
+                              "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      emailsByMsgidViewGet)
+      emailsByMessageidViewGet)
         local -a _op_arguments
         _op_arguments=(
-          "msgid=:[PATH] Message identifier"
-                    )
+          "messageId=:[PATH] The email&#39;s message id, as a single-recipient send or the status operation returns it."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       emailsByTransactionidStatusGet)
         local -a _op_arguments
         _op_arguments=(
-          "transactionid=:[PATH] Transaction identifier"
-          "showFailed=true:[QUERY] Include Bounced email addresses."
-          "showFailed=false:[QUERY] Include Bounced email addresses."
-"showSent=true:[QUERY] Include Sent email addresses."
-          "showSent=false:[QUERY] Include Sent email addresses."
-"showDelivered=true:[QUERY] Include all delivered email addresses."
-          "showDelivered=false:[QUERY] Include all delivered email addresses."
-"showPending=true:[QUERY] Include Ready to send email addresses."
-          "showPending=false:[QUERY] Include Ready to send email addresses."
-"showOpened=true:[QUERY] Include Opened email addresses."
-          "showOpened=false:[QUERY] Include Opened email addresses."
-"showClicked=true:[QUERY] Include Clicked email addresses."
-          "showClicked=false:[QUERY] Include Clicked email addresses."
-"showAbuse=true:[QUERY] Include Reported as abuse email addresses."
-          "showAbuse=false:[QUERY] Include Reported as abuse email addresses."
-"showUnsubscribed=true:[QUERY] Include Unsubscribed email addresses."
-          "showUnsubscribed=false:[QUERY] Include Unsubscribed email addresses."
-"showErrors=true:[QUERY] Include error messages for bounced emails."
-          "showErrors=false:[QUERY] Include error messages for bounced emails."
-"showMessageIDs=true:[QUERY] Include all MessageIDs for this transaction"
-          "showMessageIDs=false:[QUERY] Include all MessageIDs for this transaction"
-          )
+          "transactionId=:[PATH] The TransactionId the send returned."
+          "includeRecipients=true:[QUERY] Whether to list the addresses behind each count."
+          "includeRecipients=false:[QUERY] Whether to list the addresses behind each count."
+"includeMessageIds=true:[QUERY] Whether to list the message id of every email in the send."
+          "includeMessageIds=false:[QUERY] Whether to list the message id of every email in the send."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      emailsMergefilePost)
+      emailsMergeFilePost)
         local -a _op_arguments
         _op_arguments=(
                               "Idempotency-Key\::[HEADER] Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request."
+"X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
 )
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
@@ -637,6 +702,7 @@ case $state in
         local -a _op_arguments
         _op_arguments=(
                               "Idempotency-Key\::[HEADER] Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request."
+"X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
 )
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
@@ -644,645 +710,812 @@ case $state in
         local -a _op_arguments
         _op_arguments=(
                               "Idempotency-Key\::[HEADER] Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request."
+"X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
+        _describe -t actions 'operations' _op_arguments -S '' && ret=0
+        ;;
+      emailsTransactionalWithAttachmentsPost)
+        local -a _op_arguments
+        _op_arguments=(
+                              "Idempotency-Key\::[HEADER] Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request."
+"X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
+        _describe -t actions 'operations' _op_arguments -S '' && ret=0
+        ;;
+      emailsWithAttachmentsPost)
+        local -a _op_arguments
+        _op_arguments=(
+                              "Idempotency-Key\::[HEADER] Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request."
+"X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
 )
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       eventsByTransactionidGet)
         local -a _op_arguments
         _op_arguments=(
-          "transactionid=:[PATH] ID number of transaction"
-          "from=:[QUERY] Starting date for search in YYYY-MM-DDThh:mm:ss format."
-"to=:[QUERY] Ending date for search in YYYY-MM-DDThh:mm:ss format."
-"orderBy=:[QUERY] "
-"limit=:[QUERY] Maximum number of returned items."
-"offset=:[QUERY] How many items should be returned ahead."
-          )
+          "transactionId=:[PATH] Transaction identifier returned when the email was sent."
+          "from=:[QUERY] Inclusive RFC 3339 UTC timestamp ending in Z at which to start the range."
+"to=:[QUERY] Inclusive RFC 3339 UTC timestamp ending in Z at which to end the range."
+"orderBy=:[QUERY] Ordering for event timestamps."
+"limit=:[QUERY] How many events to return."
+"offset=:[QUERY] How many matching events to skip."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       eventsChannelsByNameExportPost)
         local -a _op_arguments
         _op_arguments=(
-          "name=:[PATH] Name of selected channel."
-          "eventTypes=:[QUERY] Types of Events to return"
-"from=:[QUERY] Starting date for search in YYYY-MM-DDThh:mm:ss format."
-"to=:[QUERY] Ending date for search in YYYY-MM-DDThh:mm:ss format."
-"fileFormat=:[QUERY] Format of the exported file"
-"compressionFormat=:[QUERY] FileResponse compression format. None or Zip."
-"fileName=:[QUERY] Name of your file including extension."
-          )
+          "name=:[PATH] Name of the channel whose events are exported."
+          "eventTypes=:[QUERY] Event types to include. Omit to include every public event type."
+"from=:[QUERY] Inclusive RFC 3339 UTC timestamp ending in Z at which to start the range."
+"to=:[QUERY] Inclusive RFC 3339 UTC timestamp ending in Z at which to end the range."
+"fileFormat=:[QUERY] Format of the generated export file."
+"compressionFormat=:[QUERY] Compression applied to the generated export file."
+"fileName=:[QUERY] Optional name for the generated export file."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       eventsChannelsByNameGet)
         local -a _op_arguments
         _op_arguments=(
-          "name=:[PATH] Name of selected channel."
-          "eventTypes=:[QUERY] Types of Events to return"
-"from=:[QUERY] Starting date for search in YYYY-MM-DDThh:mm:ss format."
-"to=:[QUERY] Ending date for search in YYYY-MM-DDThh:mm:ss format."
-"orderBy=:[QUERY] "
-"limit=:[QUERY] How many items to load. Maximum for this request is 1000 items"
-"offset=:[QUERY] How many items should be returned ahead."
-          )
+          "name=:[PATH] Name of the channel whose events are returned."
+          "eventTypes=:[QUERY] Event types to include. Omit to include every public event type."
+"from=:[QUERY] Inclusive RFC 3339 UTC timestamp ending in Z at which to start the range."
+"to=:[QUERY] Inclusive RFC 3339 UTC timestamp ending in Z at which to end the range."
+"orderBy=:[QUERY] Ordering for event timestamps."
+"limit=:[QUERY] How many events to return."
+"offset=:[QUERY] How many matching events to skip."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       eventsChannelsExportByIdStatusGet)
         local -a _op_arguments
         _op_arguments=(
-          "id=:[PATH] ID of the exported file"
-                    )
+          "id=:[PATH] Export identifier returned when the export was started."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       eventsExportByIdStatusGet)
         local -a _op_arguments
         _op_arguments=(
-          "id=:[PATH] ID of the exported file"
-                    )
+          "id=:[PATH] Export identifier returned when the export was started."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       eventsExportPost)
         local -a _op_arguments
         _op_arguments=(
-                    "eventTypes=:[QUERY] Types of Events to return"
-"from=:[QUERY] Starting date for search in YYYY-MM-DDThh:mm:ss format."
-"to=:[QUERY] Ending date for search in YYYY-MM-DDThh:mm:ss format."
-"fileFormat=:[QUERY] Format of the exported file"
-"compressionFormat=:[QUERY] FileResponse compression format. None or Zip."
-"fileName=:[QUERY] Name of your file including extension."
-          )
+                    "eventTypes=:[QUERY] Event types to include. Omit to include every public event type."
+"from=:[QUERY] Inclusive RFC 3339 UTC timestamp ending in Z at which to start the range."
+"to=:[QUERY] Inclusive RFC 3339 UTC timestamp ending in Z at which to end the range."
+"fileFormat=:[QUERY] Format of the generated export file."
+"compressionFormat=:[QUERY] Compression applied to the generated export file."
+"fileName=:[QUERY] Optional name for the generated export file."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       eventsGet)
         local -a _op_arguments
         _op_arguments=(
-                    "eventTypes=:[QUERY] Types of Events to return"
-"from=:[QUERY] Starting date for search in YYYY-MM-DDThh:mm:ss format."
-"to=:[QUERY] Ending date for search in YYYY-MM-DDThh:mm:ss format."
-"orderBy=:[QUERY] "
-"limit=:[QUERY] How many items to load. Maximum for this request is 1000 items"
-"offset=:[QUERY] How many items should be returned ahead."
-          )
+                    "eventTypes=:[QUERY] Event types to include. Omit to include every public event type."
+"from=:[QUERY] Inclusive RFC 3339 UTC timestamp ending in Z at which to start the range."
+"to=:[QUERY] Inclusive RFC 3339 UTC timestamp ending in Z at which to end the range."
+"orderBy=:[QUERY] Ordering for event timestamps."
+"limit=:[QUERY] How many events to return."
+"offset=:[QUERY] How many matching events to skip."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
+        _describe -t actions 'operations' _op_arguments -S '' && ret=0
+        ;;
+      eventsMessagesByMsgidGet)
+        local -a _op_arguments
+        _op_arguments=(
+          "msgid=:[PATH] Message identifier returned when the email was sent."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       filesByNameDelete)
         local -a _op_arguments
         _op_arguments=(
-          "name=:[PATH] Name of your file including extension."
-                    )
+          "name=:[PATH] Name of the files to delete. Every file with this name on the account is removed."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       filesByNameGet)
         local -a _op_arguments
         _op_arguments=(
-          "name=:[PATH] Name of your file including extension."
-                    )
+          "name=:[PATH] Name of the file to download."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       filesByNameInfoGet)
         local -a _op_arguments
         _op_arguments=(
-          "name=:[PATH] Name of your file including extension."
-                    )
+          "name=:[PATH] Name of the file."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       filesGet)
         local -a _op_arguments
         _op_arguments=(
-                    "limit=:[QUERY] Maximum number of returned items."
-"offset=:[QUERY] How many items should be returned ahead."
-          )
+                    "limit=:[QUERY] Maximum number of files to return."
+"offset=:[QUERY] Number of files to skip."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       filesPost)
         local -a _op_arguments
         _op_arguments=(
-                    "expiresAfterDays=:[QUERY] After how many days should the file be deleted."
-          )
+                    "expiresAfterDays=:[QUERY] Days to retain the file; defaults to 35. A value of zero or less means no expiry."
+          "Content-Disposition\::[HEADER] The file&#39;s name, as attachment; filename&#x3D;\&quot;name.ext\&quot; (or filename*&#x3D; for a non-ASCII name)."
+"X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      inboundrouteByIdDelete)
+      inboundroutesByRouteidDelete)
         local -a _op_arguments
         _op_arguments=(
-          "id=:[PATH] "
-                    )
+          "routeId=:[PATH] Identifier of the route (a UUID), as returned when it was added."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      inboundrouteByIdGet)
+      inboundroutesByRouteidGet)
         local -a _op_arguments
         _op_arguments=(
-          "id=:[PATH] ID number of your attachment"
-                    )
+          "routeId=:[PATH] Identifier of the route (a UUID), as returned when it was added."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      inboundrouteByIdPut)
+      inboundroutesByRouteidPatch)
         local -a _op_arguments
         _op_arguments=(
-          "id=:[PATH] "
-                    )
+          "routeId=:[PATH] Identifier of the route (a UUID), as returned when it was added."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      inboundrouteGet)
+      inboundroutesGet)
         local -a _op_arguments
         _op_arguments=(
-                              )
+                    "limit=:[QUERY] How many routes to return."
+"offset=:[QUERY] How many routes to skip."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      inboundrouteOrderPut)
+      inboundroutesOrderPut)
         local -a _op_arguments
         _op_arguments=(
-                              )
+                              "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      inboundroutePost)
+      inboundroutesPost)
         local -a _op_arguments
         _op_arguments=(
-                              )
+                              "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
+        _describe -t actions 'operations' _op_arguments -S '' && ret=0
+        ;;
+      listsByListnameContactsAllPost)
+        local -a _op_arguments
+        _op_arguments=(
+          "listName=:[PATH] Exact list name."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
+        _describe -t actions 'operations' _op_arguments -S '' && ret=0
+        ;;
+      listsByListnameContactsByRulePost)
+        local -a _op_arguments
+        _op_arguments=(
+          "listName=:[PATH] Exact list name."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       listsByListnameContactsGet)
         local -a _op_arguments
         _op_arguments=(
-          "listname=:[PATH] Name of your list."
-          "limit=:[QUERY] Maximum number of returned items."
-"offset=:[QUERY] How many items should be returned ahead."
-          )
+          "listName=:[PATH] Exact list name."
+          "limit=:[QUERY] How many contacts to return."
+"offset=:[QUERY] How many contacts to skip. offset + limit can be at most 100,000."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      listsByNameContactsPost)
+      listsByListnameContactsPost)
         local -a _op_arguments
         _op_arguments=(
-          "name=:[PATH] Name of your list."
-                    )
+          "listName=:[PATH] Exact list name."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      listsByNameContactsRemovePost)
+      listsByListnameContactsRemoveAllPost)
         local -a _op_arguments
         _op_arguments=(
-          "name=:[PATH] Name of your list."
-                    )
+          "listName=:[PATH] Exact list name."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      listsByNameDelete)
+      listsByListnameContactsRemoveByRulePost)
         local -a _op_arguments
         _op_arguments=(
-          "name=:[PATH] Name of your list."
-                    )
+          "listName=:[PATH] Exact list name."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      listsByNameGet)
+      listsByListnameContactsRemovePost)
         local -a _op_arguments
         _op_arguments=(
-          "name=:[PATH] Name of your list."
-                    )
+          "listName=:[PATH] Exact list name."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      listsByNamePut)
+      listsByListnameDelete)
         local -a _op_arguments
         _op_arguments=(
-          "name=:[PATH] Name of your list."
-                    )
+          "listName=:[PATH] Exact list name."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
+        _describe -t actions 'operations' _op_arguments -S '' && ret=0
+        ;;
+      listsByListnameGet)
+        local -a _op_arguments
+        _op_arguments=(
+          "listName=:[PATH] Exact list name."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
+        _describe -t actions 'operations' _op_arguments -S '' && ret=0
+        ;;
+      listsByListnamePatch)
+        local -a _op_arguments
+        _op_arguments=(
+          "listName=:[PATH] Exact current list name."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       listsGet)
         local -a _op_arguments
         _op_arguments=(
-                    "limit=:[QUERY] Maximum number of returned items."
-"offset=:[QUERY] How many items should be returned ahead."
-          )
+                    "limit=:[QUERY] How many lists to return."
+"offset=:[QUERY] How many lists to skip."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       listsPost)
         local -a _op_arguments
         _op_arguments=(
-                              )
+                              "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       securityApikeysByNameDelete)
         local -a _op_arguments
         _op_arguments=(
-          "name=:[PATH] Name of the ApiKey"
-          "subaccount=:[QUERY] Email of the subaccount of which ApiKey should be deleted"
-          )
+          "name=:[PATH] Name of the API key."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       securityApikeysByNameGet)
         local -a _op_arguments
         _op_arguments=(
-          "name=:[PATH] Name of the ApiKey"
-          "subaccount=:[QUERY] Email of the subaccount of which ApiKey should be loaded. The default API key created for the subaccount has a 48-hour expiration period."
-          )
+          "name=:[PATH] Name of the API key."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      securityApikeysByNamePut)
+      securityApikeysByNamePatch)
         local -a _op_arguments
         _op_arguments=(
-          "name=:[PATH] Name of the ApiKey"
-                    )
+          "name=:[PATH] Name of the API key."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       securityApikeysGet)
         local -a _op_arguments
         _op_arguments=(
-                    "subaccount=:[QUERY] Email of the subaccount of which ApiKeys should be loaded. The default API key created for the subaccount has a 48-hour expiration period."
-          )
+                              "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       securityApikeysPost)
         local -a _op_arguments
         _op_arguments=(
-                              )
+                              "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       securitySmtpByNameDelete)
         local -a _op_arguments
         _op_arguments=(
-          "name=:[PATH] Name of the SMTP Credential"
-          "subaccount=:[QUERY] Email of the subaccount of which credential should be deleted"
-          )
+          "name=:[PATH] The SMTP username of the credential."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       securitySmtpByNameGet)
         local -a _op_arguments
         _op_arguments=(
-          "name=:[PATH] Name of the SMTP Credential"
-          "subaccount=:[QUERY] Email of the subaccount of which credential should be loaded"
-          )
+          "name=:[PATH] The SMTP username of the credential."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      securitySmtpByNamePut)
+      securitySmtpByNamePatch)
         local -a _op_arguments
         _op_arguments=(
-          "name=:[PATH] Name of the SMTP Credential"
-                    )
+          "name=:[PATH] The SMTP username of the credential."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       securitySmtpGet)
         local -a _op_arguments
         _op_arguments=(
-                    "subaccount=:[QUERY] Email of the subaccount of which credentials should be listed"
-          )
+                              "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       securitySmtpPost)
         local -a _op_arguments
         _op_arguments=(
-                              )
+                              "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      segmentsByNameDelete)
+      segmentsBySegmentnameDelete)
         local -a _op_arguments
         _op_arguments=(
-          "name=:[PATH] Name of your segment."
-                    )
+          "segmentName=:[PATH] Exact segment name."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      segmentsByNameGet)
+      segmentsBySegmentnameGet)
         local -a _op_arguments
         _op_arguments=(
-          "name=:[PATH] Name of the segment you want to load. Will load all contacts if the &#39;All Contacts&#39; name has been provided"
-                    )
+          "segmentName=:[PATH] Exact segment name."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      segmentsByNamePut)
+      segmentsBySegmentnamePatch)
         local -a _op_arguments
         _op_arguments=(
-          "name=:[PATH] Name of your segment."
-                    )
+          "segmentName=:[PATH] Exact current segment name."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       segmentsGet)
         local -a _op_arguments
         _op_arguments=(
-                    "limit=:[QUERY] Maximum number of returned items."
-"offset=:[QUERY] How many items should be returned ahead."
-          )
+                    "limit=:[QUERY] How many segments to return."
+"offset=:[QUERY] How many segments to skip."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       segmentsPost)
         local -a _op_arguments
         _op_arguments=(
-                              )
+                              "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       statisticsCampaignsByNameGet)
         local -a _op_arguments
         _op_arguments=(
-          "name=:[PATH] The name of the campaign to get."
-                    )
+          "name=:[PATH] Name of the campaign to retrieve."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       statisticsCampaignsGet)
         local -a _op_arguments
         _op_arguments=(
-                    "limit=:[QUERY] Maximum number of returned items."
-"offset=:[QUERY] How many items should be returned ahead."
-          )
+                    "limit=:[QUERY] How many campaign statistics to return."
+"offset=:[QUERY] How many campaign statistics to skip."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       statisticsChannelsByNameGet)
         local -a _op_arguments
         _op_arguments=(
-          "name=:[PATH] The name of the channel to get."
-                    )
+          "name=:[PATH] Name of the channel to retrieve."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       statisticsChannelsGet)
         local -a _op_arguments
         _op_arguments=(
-                    "limit=:[QUERY] Maximum number of returned items."
-"offset=:[QUERY] How many items should be returned ahead."
-          )
+                    "limit=:[QUERY] How many channel statistics to return."
+"offset=:[QUERY] How many channel statistics to skip."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       statisticsGet)
         local -a _op_arguments
         _op_arguments=(
-                    "from=:[QUERY] Starting date for search in YYYY-MM-DDThh:mm:ss format."
-"to=:[QUERY] Ending date for search in YYYY-MM-DDThh:mm:ss format."
-          )
-        _describe -t actions 'operations' _op_arguments -S '' && ret=0
-        ;;
-      subaccountsByEmailApikeyGet)
-        local -a _op_arguments
-        _op_arguments=(
-          "email=:[PATH] Email address of Sub-Account"
-                    )
+                    "from=:[QUERY] UTC date and time. Its UTC calendar day is included as the first day in the range."
+"to=:[QUERY] Optional UTC date and time. Its UTC calendar day is included as the last day in the range; it must be later than from."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       subaccountsByEmailCreditsPatch)
         local -a _op_arguments
         _op_arguments=(
-          "email=:[PATH] Email address of Sub-Account"
-                    )
+          "email=:[PATH] The subaccount&#39;s email address."
+                    "Idempotency-Key\::[HEADER] Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request."
+"X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       subaccountsByEmailDelete)
         local -a _op_arguments
         _op_arguments=(
-          "email=:[PATH] Email address of Sub-Account"
-                    )
+          "email=:[PATH] The subaccount&#39;s email address."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       subaccountsByEmailGet)
         local -a _op_arguments
         _op_arguments=(
-          "email=:[PATH] Email address of Sub-Account"
-                    )
+          "email=:[PATH] The subaccount&#39;s email address."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      subaccountsByEmailSettingsEmailPut)
+      subaccountsByEmailSettingsEmailPatch)
         local -a _op_arguments
         _op_arguments=(
-          "email=:[PATH] "
-                    )
+          "email=:[PATH] The subaccount&#39;s email address."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       subaccountsGet)
         local -a _op_arguments
         _op_arguments=(
-                    "limit=:[QUERY] Maximum number of returned items."
-"offset=:[QUERY] How many items should be returned ahead."
-          )
+                    "limit=:[QUERY] The maximum number of subaccounts to return."
+"offset=:[QUERY] The number of subaccounts to skip."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       subaccountsPost)
         local -a _op_arguments
         _op_arguments=(
-                              )
+                              "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       suppressionsBouncesGet)
         local -a _op_arguments
         _op_arguments=(
-                    "search=:[QUERY] Text fragment used for searching."
-"limit=:[QUERY] Maximum number of returned items."
-"offset=:[QUERY] How many items should be returned ahead."
-          )
+                    "search=:[QUERY] Optional text in the recipient address."
+"limit=:[QUERY] How many suppressions to return."
+"offset=:[QUERY] How many suppressions to skip."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       suppressionsBouncesImportPost)
         local -a _op_arguments
         _op_arguments=(
-                              )
+                              "Content-Disposition\::[HEADER] The file&#39;s name, as attachment; filename&#x3D;\&quot;name.ext\&quot; (or filename*&#x3D; for a non-ASCII name)."
+"X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       suppressionsBouncesPost)
         local -a _op_arguments
         _op_arguments=(
-                              )
+                              "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       suppressionsByEmailDelete)
         local -a _op_arguments
         _op_arguments=(
-          "email=:[PATH] Proper email address."
-                    )
+          "email=:[PATH] Suppressed email address to remove."
+          "humanApproved=true:[QUERY] Set to true only after a person has approved removal after inspecting the suppression. This confirmation is not independently verifiable by the API."
+          "humanApproved=false:[QUERY] Set to true only after a person has approved removal after inspecting the suppression. This confirmation is not independently verifiable by the API."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       suppressionsByEmailGet)
         local -a _op_arguments
         _op_arguments=(
-          "email=:[PATH] Proper email address."
-                    )
+          "email=:[PATH] Suppressed email address."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       suppressionsComplaintsGet)
         local -a _op_arguments
         _op_arguments=(
-                    "search=:[QUERY] Text fragment used for searching."
-"limit=:[QUERY] Maximum number of returned items."
-"offset=:[QUERY] How many items should be returned ahead."
-          )
+                    "search=:[QUERY] Optional text in the recipient address."
+"limit=:[QUERY] How many suppressions to return."
+"offset=:[QUERY] How many suppressions to skip."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       suppressionsComplaintsImportPost)
         local -a _op_arguments
         _op_arguments=(
-                              )
+                              "Content-Disposition\::[HEADER] The file&#39;s name, as attachment; filename&#x3D;\&quot;name.ext\&quot; (or filename*&#x3D; for a non-ASCII name)."
+"X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       suppressionsComplaintsPost)
         local -a _op_arguments
         _op_arguments=(
-                              )
+                              "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       suppressionsGet)
         local -a _op_arguments
         _op_arguments=(
-                    "limit=:[QUERY] Maximum number of returned items."
-"offset=:[QUERY] How many items should be returned ahead."
-          )
+                    "limit=:[QUERY] How many suppressions to return."
+"offset=:[QUERY] How many suppressions to skip."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
+        _describe -t actions 'operations' _op_arguments -S '' && ret=0
+        ;;
+      suppressionsPost)
+        local -a _op_arguments
+        _op_arguments=(
+                              "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       suppressionsUnsubscribesGet)
         local -a _op_arguments
         _op_arguments=(
-                    "search=:[QUERY] Text fragment used for searching."
-"limit=:[QUERY] Maximum number of returned items."
-"offset=:[QUERY] How many items should be returned ahead."
-          )
+                    "search=:[QUERY] Optional text in the recipient address."
+"limit=:[QUERY] How many suppressions to return."
+"offset=:[QUERY] How many suppressions to skip."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       suppressionsUnsubscribesImportPost)
         local -a _op_arguments
         _op_arguments=(
-                              )
+                              "Content-Disposition\::[HEADER] The file&#39;s name, as attachment; filename&#x3D;\&quot;name.ext\&quot; (or filename*&#x3D; for a non-ASCII name)."
+"X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       suppressionsUnsubscribesPost)
         local -a _op_arguments
         _op_arguments=(
-                              )
+                              "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      templatesByNameDelete)
+      templatesByTemplatenameDelete)
         local -a _op_arguments
         _op_arguments=(
-          "name=:[PATH] Name of template."
-                    )
+          "templateName=:[PATH] Exact template name."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      templatesByNameGet)
+      templatesByTemplatenameGet)
         local -a _op_arguments
         _op_arguments=(
-          "name=:[PATH] Name of template."
-                    )
+          "templateName=:[PATH] Exact template name."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      templatesByNamePut)
+      templatesByTemplatenamePut)
         local -a _op_arguments
         _op_arguments=(
-          "name=:[PATH] Name of template."
-                    )
+          "templateName=:[PATH] Exact current template name."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
+        _describe -t actions 'operations' _op_arguments -S '' && ret=0
+        ;;
+      templatesCategoriesListGet)
+        local -a _op_arguments
+        _op_arguments=(
+                    "category=:[QUERY] One or more categories to include."
+"templateTypes=:[QUERY] Editor types to include. Omit for all supported email template types."
+"limit=:[QUERY] How many templates to return."
+"offset=:[QUERY] How many templates to skip."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       templatesGet)
         local -a _op_arguments
         _op_arguments=(
-                    "scopeType=:[QUERY] Return templates with specified scope only"
-"templateTypes=:[QUERY] Return templates with specified type only"
-"limit=:[QUERY] Maximum number of returned items."
-"offset=:[QUERY] How many items should be returned ahead."
-          )
+                    "scopeType=:[QUERY] Scopes to include. Omit to include both Personal and Global."
+"templateTypes=:[QUERY] Editor types to include. Omit to include RawHTML, DragDropEditor and TemplateEditor."
+"limit=:[QUERY] How many templates to return."
+"offset=:[QUERY] How many templates to skip."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       templatesPost)
         local -a _op_arguments
         _op_arguments=(
-                              )
+                              "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       verificationsByEmailDelete)
         local -a _op_arguments
         _op_arguments=(
-          "email=:[PATH] Email address to verification"
-                    )
+          "email=:[PATH] Email address whose result to delete."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       verificationsByEmailGet)
         local -a _op_arguments
         _op_arguments=(
-          "email=:[PATH] Email address to view verification result of"
-                    )
+          "email=:[PATH] Email address whose result to return."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       verificationsByEmailPost)
         local -a _op_arguments
         _op_arguments=(
-          "email=:[PATH] Email address to verify"
-                    )
+          "email=:[PATH] Email address to verify."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       verificationsFilesByIdDelete)
         local -a _op_arguments
         _op_arguments=(
-          "id=:[PATH] ID of the exported file"
-                    )
+          "id=:[PATH] Verification file identifier."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      verificationsFilesByIdResultDownloadGet)
+      verificationsFilesByIdDownloadGet)
         local -a _op_arguments
         _op_arguments=(
-          "id=:[PATH] Verification ID to download"
-                    )
+          "id=:[PATH] Completed verification file identifier."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      verificationsFilesByIdResultGet)
+      verificationsFilesByIdGet)
         local -a _op_arguments
         _op_arguments=(
-          "id=:[PATH] ID of the Verification to display status of"
-          "limit=:[QUERY] Maximum number of returned email verification results"
-"offset=:[QUERY] How many result items should be returned ahead"
-          )
+          "id=:[PATH] Verification file identifier."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      verificationsFilesByIdVerificationPost)
+      verificationsFilesByIdResultsGet)
         local -a _op_arguments
         _op_arguments=(
-          "id=:[PATH] File ID to start verification"
-                    )
+          "id=:[PATH] Verification file identifier."
+          "limit=:[QUERY] Maximum number of result rows to return."
+"offset=:[QUERY] Number of result rows to skip."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
+        _describe -t actions 'operations' _op_arguments -S '' && ret=0
+        ;;
+      verificationsFilesByIdStartPost)
+        local -a _op_arguments
+        _op_arguments=(
+          "id=:[PATH] Verification file identifier."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
+        _describe -t actions 'operations' _op_arguments -S '' && ret=0
+        ;;
+      verificationsFilesGet)
+        local -a _op_arguments
+        _op_arguments=(
+                    "limit=:[QUERY] Maximum number of files to return."
+"offset=:[QUERY] Number of files to skip."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       verificationsFilesPost)
         local -a _op_arguments
         _op_arguments=(
-                              )
-        _describe -t actions 'operations' _op_arguments -S '' && ret=0
-        ;;
-      verificationsFilesResultGet)
-        local -a _op_arguments
-        _op_arguments=(
-                              )
+                              "Content-Disposition\::[HEADER] The file&#39;s name, as attachment; filename&#x3D;\&quot;name.ext\&quot; (or filename*&#x3D; for a non-ASCII name)."
+"X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
       verificationsGet)
         local -a _op_arguments
         _op_arguments=(
-                    "limit=:[QUERY] Maximum number of returned items."
-"offset=:[QUERY] How many items should be returned ahead."
-          )
+                    "limit=:[QUERY] Maximum number of results to return."
+"offset=:[QUERY] Number of results to skip."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      webhookByPublicidDelete)
+      webhooksByWebhookidDelete)
         local -a _op_arguments
         _op_arguments=(
-          "publicid=:[PATH] "
-                    )
+          "webhookId=:[PATH] Identifier of the webhook (a UUID), as returned when it was added."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      webhookByPublicidGet)
+      webhooksByWebhookidGet)
         local -a _op_arguments
         _op_arguments=(
-          "publicid=:[PATH] "
-                    )
+          "webhookId=:[PATH] Identifier of the webhook (a UUID), as returned when it was added."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      webhookByPublicidPut)
+      webhooksByWebhookidPatch)
         local -a _op_arguments
         _op_arguments=(
-          "publicid=:[PATH] "
-                    )
+          "webhookId=:[PATH] Identifier of the webhook (a UUID), as returned when it was added."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      webhookByPublicidSecretRotatePost)
+      webhooksByWebhookidSecretRotatePost)
         local -a _op_arguments
         _op_arguments=(
-          "publicid=:[PATH] "
-                    )
+          "webhookId=:[PATH] Identifier of the webhook (a UUID), as returned when it was added."
+                    "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      webhookGet)
+      webhooksGet)
         local -a _op_arguments
         _op_arguments=(
-                    "limit=:[QUERY] Maximum number of returned items."
-"offset=:[QUERY] How many items should be returned ahead."
-          )
+                    "limit=:[QUERY] How many webhooks to return."
+"offset=:[QUERY] How many webhooks to skip."
+          "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
-      webhookPost)
+      webhooksPost)
         local -a _op_arguments
         _op_arguments=(
-                              )
+                              "X-ElasticEmail-ImpersonateAs\::[HEADER] Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account."
+)
         _describe -t actions 'operations' _op_arguments -S '' && ret=0
         ;;
     esac
